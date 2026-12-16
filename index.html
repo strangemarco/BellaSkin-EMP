@@ -1,49 +1,37 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-theme="original">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>BellaSkin | Una crema. Dos cuidados. Cero envases de más.</title>
 
-  <!-- SEO Meta Tags -->
   <meta
     name="description"
     content="BellaSkin: crema facial anti-resequedad 2 en 1 con colágeno, aceite de coco y vitamina D. Dos fórmulas especializadas (rostro y pómulos) en un mismo envase recargable."
   />
   <meta
     name="keywords"
-    content="BellaSkin, crema facial anti-resequedad, crema 2 en 1, colágeno, aceite de coco, vitamina D, cuidado de pómulos, envase recargable, skincare natural"
+    content="BellaSkin, crema facial anti-resequedad, crema 2 en 1, colágeno, aceite de coco, vitamina D, cuidado de pómulos, envase recargable"
   />
   <meta name="author" content="BellaSkin" />
   <meta name="robots" content="index, follow" />
 
-  <!-- Open Graph / Redes Sociales -->
   <meta property="og:title" content="BellaSkin — Una crema. Dos cuidados. Cero envases de más." />
   <meta
     property="og:description"
-    content="Combate la resequedad con nuestra fórmula dual para rostro y pómulos enriquecida con colágeno, aceite de coco y vitamina D en un envase recargable."
+    content="Combate la resequedad con nuestra fórmula dual para rostro y pómulos con colágeno, aceite de coco y vitamina D en un envase recargable."
   />
   <meta property="og:type" content="website" />
   <meta property="og:image" content="assets/images/hero-duo-cream.png" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="BellaSkin — Cuidado Facial 2 en 1 Recargable" />
-  <meta
-    name="twitter:description"
-    content="Colágeno, aceite de coco y vitamina D en dos fórmulas complementarias para rostro y pómulos en un solo envase."
-  />
 
-  <!-- Favicon -->
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
 
-  <!-- Google Fonts: Fraunces (Editorial Serif) + Plus Jakarta Sans (UI Sans) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
     href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
     rel="stylesheet"
   />
-
-  <!-- Bootstrap 5.3.3 CSS & Bootstrap Icons 1.11.3 -->
   <link
     href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
     rel="stylesheet"
@@ -55,95 +43,17 @@
     href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
   />
 
-  <!-- Estilos personalizados BellaSkin -->
-  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="shared/css/base.css" />
+  <link rel="stylesheet" href="pages/inicio/inicio.css" />
 </head>
-<body>
-  <!-- Formas orgánicas sutiles de fondo -->
-  <div class="organic-backdrop" aria-hidden="true">
-    <div class="organic-blob organic-blob--top-right"></div>
-    <div class="organic-blob organic-blob--mid-left"></div>
-    <div class="organic-blob organic-blob--bottom-right"></div>
-  </div>
-
-  <!-- =====================================================================
-       HEADER / NAVEGACIÓN
-       ===================================================================== -->
-  <header class="sticky-top">
-    <nav class="navbar navbar-expand-lg navbar-bellaskin py-2" aria-label="Navegación principal">
-      <div class="container">
-        <a class="navbar-brand d-flex align-items-center gap-2 text-decoration-none" href="#inicio">
-          <!-- Logo SVG BellaSkin (fiel al afiche oficial) -->
-          <svg
-            width="40"
-            height="40"
-            viewBox="0 0 128 128"
-            role="img"
-            aria-label="Isotipo BellaSkin"
-          >
-            <circle cx="64" cy="64" r="60" fill="#B05739" />
-            <path d="M 64 14 A 50 50 0 0 1 111 47" fill="none" stroke="#E0AC40" stroke-width="6" stroke-linecap="round" />
-            <polygon points="115,52 103,45 113,38" fill="#E0AC40" />
-            <path d="M 64 114 A 50 50 0 0 1 17 81" fill="none" stroke="#E0AC40" stroke-width="6" stroke-linecap="round" />
-            <polygon points="13,76 25,83 15,90" fill="#E0AC40" />
-            <path d="M 22 37 A 50 50 0 0 1 56 14.5" fill="none" stroke="#E0AC40" stroke-width="6" stroke-linecap="round" opacity="0.9" />
-            <path d="M 106 91 A 50 50 0 0 1 72 113.5" fill="none" stroke="#E0AC40" stroke-width="6" stroke-linecap="round" opacity="0.9" />
-            <rect x="40" y="37" width="48" height="12" rx="6" fill="#FAF4EA" />
-            <rect x="36" y="52" width="56" height="40" rx="11" fill="#FAF4EA" />
-            <path d="M 64 60 C 64 60 73 70.5 73 76.5 A 9 9 0 0 1 55 76.5 C 55 70.5 64 60 64 60 Z" fill="#B05739" />
-          </svg>
-          <span class="brand-wordmark">
-            <span class="bella">Bella</span><span class="skin">Skin</span>
-          </span>
-        </a>
-
-        <button
-          class="navbar-toggler border-0 shadow-none"
-          type="button"
-          data-bs-toggle="collapse"
-          data-bs-target="#mainNav"
-          aria-controls="mainNav"
-          aria-expanded="false"
-          aria-label="Abrir menú de navegación"
-        >
-          <span class="navbar-toggler-icon"></span>
-        </button>
-
-        <div class="collapse navbar-collapse" id="mainNav">
-          <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1 mt-3 mt-lg-0">
-            <li class="nav-item">
-              <a class="nav-link active" href="#inicio">Inicio</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="#productos">Productos</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="#nosotros">Sobre Nosotros</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="#contacto">Contacto</a>
-            </li>
-            <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
-              <a class="nav-link cart-nav-pill" href="#carrito" aria-label="Ir al carrito de compras">
-                <i class="bi bi-bag-heart-fill"></i>
-                <span>Carrito</span>
-                <span id="navCartCount" class="cart-badge-count">0</span>
-              </a>
-            </li>
-          </ul>
-        </div>
-      </div>
-    </nav>
-  </header>
-
+<body data-base-path="." data-page="inicio" data-layout="store">
   <main>
     <!-- =====================================================================
-         SECCIÓN DE INICIO (HERO + SLIDER)
+         SECCIÓN HERO + CARRUSEL
          ===================================================================== -->
-    <section id="inicio" class="hero-section">
+    <section class="hero-section">
       <div class="container">
         <div class="row align-items-center g-5">
-          <!-- Columna de Texto Principal -->
           <div class="col-lg-6">
             <div class="mb-3">
               <span class="bella-eyebrow">
@@ -158,7 +68,6 @@
               <span class="text-terracotta">Cero envases de más.</span>
             </h1>
 
-            <!-- Píldoras doradas del afiche -->
             <div class="d-flex flex-wrap gap-2 mb-4">
               <span class="bella-pill"><i class="bi bi-arrow-repeat"></i> Recargable</span>
               <span class="bella-pill"><i class="bi bi-layers-half"></i> 2 en 1</span>
@@ -173,11 +82,10 @@
             </p>
 
             <div class="d-flex flex-wrap gap-3 align-items-center mb-3">
-              <a href="#productos" class="btn btn-terracotta btn-lg">
+              <a href="pages/productos/index.html" class="btn btn-terracotta btn-lg">
                 <i class="bi bi-bag-plus me-2"></i>Descubrir Productos
               </a>
               <a
-                id="heroWhatsappCta"
                 href="https://wa.me/59170000000?text=Hola%20BellaSkin%2C%20quisiera%20pedir%20mi%20muestra%20gratis%202%20en%201."
                 target="_blank"
                 rel="noopener noreferrer"
@@ -193,7 +101,6 @@
             </p>
           </div>
 
-          <!-- Columna de Slider / Carrusel Bootstrap -->
           <div class="col-lg-6">
             <div class="position-relative">
               <div id="heroCarousel" class="carousel slide hero-carousel-card" data-bs-ride="carousel">
@@ -260,7 +167,6 @@
                 </button>
               </div>
 
-              <!-- Tarjeta flotante informativa -->
               <div class="hero-float-badge d-none d-sm-flex align-items-center gap-3 mt-3">
                 <div class="formula-badge-icon flex-shrink-0">
                   <i class="bi bi-droplet-half"></i>
@@ -275,6 +181,255 @@
             </div>
           </div>
         </div>
+
+        <div class="text-center mt-5 pt-2">
+          <a href="#experiencia-scroll" class="hero-scroll-cue text-decoration-none">
+            <span>Desliza para abrir el envase 2 en 1</span>
+            <i class="bi bi-chevron-double-down"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         EXPERIENCIA APPLE-STYLE: APERTURA DEL ENVASE AL HACER SCROLL
+         ===================================================================== -->
+    <section
+      id="experiencia-scroll"
+      class="apple-scroll-track"
+      aria-label="Experiencia interactiva del envase BellaSkin 2 en 1"
+    >
+      <div class="apple-sticky-stage">
+        <div id="jarSpotlight" class="apple-stage-spotlight" aria-hidden="true"></div>
+
+        <div class="container h-100 d-flex flex-column justify-content-center py-3 py-lg-4 position-relative">
+          <div class="row align-items-center g-4 g-lg-5 w-100 mx-auto">
+            <div class="col-lg-6 d-flex justify-content-center">
+              <div id="jarStage" class="jar-stage">
+                <div id="jarOrbs" class="jar-orbs" aria-hidden="true">
+                  <div class="jar-orb jar-orb--collagen">
+                    <i class="bi bi-stars text-warning"></i><span>Colágeno</span>
+                  </div>
+                  <div class="jar-orb jar-orb--coconut">
+                    <i class="bi bi-droplet-fill text-info"></i><span>Aceite de Coco</span>
+                  </div>
+                  <div class="jar-orb jar-orb--vitd">
+                    <i class="bi bi-sun-fill text-warning"></i><span>Vitamina D</span>
+                  </div>
+                </div>
+
+                <div id="jarCallouts" class="jar-callouts" aria-hidden="true">
+                  <div id="calloutLeft" class="jar-callout jar-callout--left">
+                    <span class="dot"></span>
+                    <div><strong>Cámara 1: Rostro</strong><small>Hidratación ligera diaria</small></div>
+                  </div>
+                  <div id="calloutRight" class="jar-callout jar-callout--right">
+                    <span class="dot"></span>
+                    <div><strong>Cámara 2: Pómulos</strong><small>Bálsamo anti-resequedad</small></div>
+                  </div>
+                  <div id="calloutRefill" class="jar-callout jar-callout--refill">
+                    <span class="dot dot--gold"></span>
+                    <div><strong>Eco-Pod Recargable</strong><small>Reemplaza solo la cápsula</small></div>
+                  </div>
+                </div>
+
+                <div id="jarBaseOuter" class="jar-layer jar-layer--base">
+                  <svg viewBox="0 0 320 220" class="w-100 h-100" aria-hidden="true">
+                    <defs>
+                      <linearGradient id="terracottaBodyGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#7E3923" />
+                        <stop offset="22%" stop-color="#B05739" />
+                        <stop offset="48%" stop-color="#CA6E4E" />
+                        <stop offset="82%" stop-color="#9B472B" />
+                        <stop offset="100%" stop-color="#6F311D" />
+                      </linearGradient>
+                      <linearGradient id="terracottaRimGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stop-color="#4A2013" />
+                        <stop offset="100%" stop-color="#2E130B" />
+                      </linearGradient>
+                      <radialGradient id="jarGroundShadow" cx="50%" cy="50%" r="50%">
+                        <stop offset="0%" stop-color="rgba(0,0,0,0.55)" />
+                        <stop offset="100%" stop-color="rgba(0,0,0,0)" />
+                      </radialGradient>
+                    </defs>
+                    <ellipse cx="160" cy="202" rx="126" ry="15" fill="url(#jarGroundShadow)" />
+                    <path d="M 46 58 L 274 58 L 266 172 Q 264 196 160 198 Q 56 196 54 172 Z" fill="url(#terracottaBodyGrad)" />
+                    <ellipse cx="160" cy="58" rx="114" ry="22" fill="url(#terracottaRimGrad)" stroke="#D98B6E" stroke-width="2" />
+                    <path d="M 160 105 C 160 105 174 122 174 132 A 14 14 0 0 1 146 132 C 146 122 160 105 160 105 Z" fill="#FAF4EA" opacity="0.9" />
+                    <path d="M 78 78 Q 80 140 86 178" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity="0.16" />
+                  </svg>
+                </div>
+
+                <div id="jarRefillPod" class="jar-layer jar-layer--pod">
+                  <svg viewBox="0 0 320 220" class="w-100 h-100" aria-hidden="true">
+                    <defs>
+                      <linearGradient id="podBodyGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#DFD2C0" />
+                        <stop offset="28%" stop-color="#FAF4EA" />
+                        <stop offset="65%" stop-color="#FFFDF9" />
+                        <stop offset="100%" stop-color="#D7C7B2" />
+                      </linearGradient>
+                      <linearGradient id="goldBandGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#A87A1D" />
+                        <stop offset="35%" stop-color="#F2C864" />
+                        <stop offset="65%" stop-color="#E0AC40" />
+                        <stop offset="100%" stop-color="#9A6E18" />
+                      </linearGradient>
+                    </defs>
+                    <path d="M 60 66 L 260 66 L 252 164 Q 248 182 160 184 Q 72 182 68 164 Z" fill="url(#podBodyGrad)" />
+                    <path d="M 60 66 L 260 66 L 259 78 L 61 78 Z" fill="url(#goldBandGrad)" />
+                    <ellipse cx="160" cy="66" rx="100" ry="18" fill="#EFE4D3" stroke="#E0AC40" stroke-width="2.5" />
+                    <line x1="160" y1="48" x2="160" y2="84" stroke="#B05739" stroke-width="2.5" opacity="0.45" />
+                    <path d="M 142 128 A 18 18 0 1 1 176 135" fill="none" stroke="#E0AC40" stroke-width="3" stroke-linecap="round" />
+                    <polygon points="179,138 169,135 177,127" fill="#E0AC40" />
+                  </svg>
+                </div>
+
+                <div id="jarChamberLeft" class="jar-layer jar-layer--chamber-left">
+                  <svg viewBox="0 0 320 220" class="w-100 h-100" aria-hidden="true">
+                    <defs>
+                      <radialGradient id="faceCreamGrad" cx="40%" cy="35%" r="65%">
+                        <stop offset="0%" stop-color="#FFFFFF" />
+                        <stop offset="70%" stop-color="#FAF4EA" />
+                        <stop offset="100%" stop-color="#E8DACA" />
+                      </radialGradient>
+                    </defs>
+                    <path d="M 66 66 Q 112 48 158 51 L 158 148 Q 108 150 72 138 Z" fill="url(#faceCreamGrad)" stroke="#E6D8C7" stroke-width="1.5" />
+                    <path d="M 74 65 Q 114 40 154 55 Q 125 68 74 65 Z" fill="#FFFFFF" />
+                    <text x="115" y="103" text-anchor="middle" fill="#665449" font-size="11" font-weight="700">CARA</text>
+                  </svg>
+                </div>
+
+                <div id="jarChamberRight" class="jar-layer jar-layer--chamber-right">
+                  <svg viewBox="0 0 320 220" class="w-100 h-100" aria-hidden="true">
+                    <defs>
+                      <radialGradient id="cheekBalmGrad" cx="55%" cy="35%" r="65%">
+                        <stop offset="0%" stop-color="#FFF4DA" />
+                        <stop offset="65%" stop-color="#F4DA9B" />
+                        <stop offset="100%" stop-color="#E0AC40" />
+                      </radialGradient>
+                    </defs>
+                    <path d="M 162 51 Q 208 48 254 66 L 248 138 Q 212 150 162 148 Z" fill="url(#cheekBalmGrad)" stroke="#D89E2E" stroke-width="1.5" />
+                    <path d="M 166 55 Q 206 40 246 65 Q 198 68 166 55 Z" fill="#FFF8E8" />
+                    <text x="205" y="103" text-anchor="middle" fill="#2E221B" font-size="11" font-weight="700">PÓMULOS</text>
+                  </svg>
+                </div>
+
+                <div id="jarGoldRing" class="jar-layer jar-layer--ring">
+                  <svg viewBox="0 0 320 220" class="w-100 h-100" aria-hidden="true">
+                    <ellipse cx="160" cy="60" rx="111" ry="20" fill="none" stroke="url(#goldBandGrad)" stroke-width="7" />
+                  </svg>
+                </div>
+
+                <div id="jarLid" class="jar-layer jar-layer--lid">
+                  <svg viewBox="0 0 320 220" class="w-100 h-100" aria-hidden="true">
+                    <defs>
+                      <linearGradient id="lidSideGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#D7C8B6" />
+                        <stop offset="28%" stop-color="#FAF4EA" />
+                        <stop offset="68%" stop-color="#FFFFFF" />
+                        <stop offset="100%" stop-color="#C8B6A1" />
+                      </linearGradient>
+                      <radialGradient id="lidTopGrad" cx="45%" cy="35%" r="65%">
+                        <stop offset="0%" stop-color="#FFFFFF" />
+                        <stop offset="65%" stop-color="#FAF4EA" />
+                        <stop offset="100%" stop-color="#E1D2C0" />
+                      </radialGradient>
+                    </defs>
+                    <path d="M 44 36 L 276 36 L 276 58 Q 276 74 160 76 Q 44 74 44 58 Z" fill="url(#lidSideGrad)" />
+                    <ellipse cx="160" cy="36" rx="116" ry="22" fill="url(#lidTopGrad)" stroke="#E0AC40" stroke-width="2" />
+                    <ellipse cx="160" cy="36" rx="88" ry="13" fill="none" stroke="#B05739" stroke-width="1.5" opacity="0.35" />
+                    <text x="160" y="40" text-anchor="middle" fill="#2E221B" font-size="13" font-weight="800" font-family="Georgia, serif">
+                      BellaSkin · 2 en 1
+                    </text>
+                  </svg>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-6">
+              <div class="apple-story-box">
+                <div class="d-flex align-items-center gap-3 mb-4">
+                  <div class="apple-progress-track flex-grow-1">
+                    <div id="appleProgressFill" class="apple-progress-fill"></div>
+                  </div>
+                  <span id="appleStepCounter" class="small fw-bold text-warning">01 / 04</span>
+                </div>
+
+                <div id="appleChapters" class="apple-chapters-stack">
+                  <article class="apple-chapter is-active" data-chapter="0">
+                    <span class="apple-chapter-eyebrow">01 · Diseño Dual</span>
+                    <h2 class="display-6 fw-bold text-white mb-3">Un solo tarro. Precisión en cada detalle.</h2>
+                    <p class="text-white-50 lead mb-3">
+                      Por fuera, un envase compacto y elegante en cerámica terracota. Por dentro, ingeniería cosmética
+                      pensada para eliminar frascos innecesarios en tu rutina diaria.
+                    </p>
+                    <div class="d-flex flex-wrap gap-2">
+                      <span class="bella-pill"><i class="bi bi-layers-half"></i> 2 Fórmulas en 1</span>
+                      <span class="bella-pill"><i class="bi bi-shield-check"></i> Sellado Hermético</span>
+                    </div>
+                  </article>
+
+                  <article class="apple-chapter" data-chapter="1">
+                    <span class="apple-chapter-eyebrow">02 · Apertura Fluida</span>
+                    <h2 class="display-6 fw-bold text-white mb-3">Se abre para revelar dos cuidados distintos.</h2>
+                    <p class="text-white-50 lead mb-3">
+                      Al girar el anillo dorado se descubre una cámara dividida con exactitud: no toda tu cara necesita
+                      la misma densidad de hidratación ni el mismo nivel de emoliencia.
+                    </p>
+                    <p class="small text-warning mb-0">
+                      <i class="bi bi-arrow-up-circle me-1"></i>Sigue deslizando para separar ambas fórmulas.
+                    </p>
+                  </article>
+
+                  <article class="apple-chapter" data-chapter="2">
+                    <span class="apple-chapter-eyebrow">03 · Fórmulas + Activos</span>
+                    <h2 class="display-6 fw-bold text-white mb-3">Cara ligera. Pómulos nutridos. Cero resequedad.</h2>
+                    <p class="text-white-50 mb-3">
+                      <strong>Cámara 1 (Cara)</strong> hidrata sin pesadez; <strong>Cámara 2 (Pómulos)</strong> crea
+                      un escudo nutritivo donde la piel más se reseca, uniendo <strong>Colágeno</strong>,
+                      <strong>Aceite de Coco</strong> y <strong>Vitamina D</strong>.
+                    </p>
+                    <div class="row g-2 small text-white-50">
+                      <div class="col-4"><i class="bi bi-stars text-warning me-1"></i>Colágeno</div>
+                      <div class="col-4"><i class="bi bi-droplet-fill text-warning me-1"></i>Coco</div>
+                      <div class="col-4"><i class="bi bi-sun-fill text-warning me-1"></i>Vitamina D</div>
+                    </div>
+                  </article>
+
+                  <article class="apple-chapter" data-chapter="3">
+                    <span class="apple-chapter-eyebrow">04 · Cero Envases de Más</span>
+                    <h2 class="display-6 fw-bold text-white mb-3">Cambia solo la cápsula. Conserva tu tarro.</h2>
+                    <p class="text-white-50 mb-4">
+                      Cuando termines tus dos fórmulas, retira el <strong>Eco-Pod recargable</strong> y coloca uno nuevo
+                      en segundos. Menos plástico, más ahorro en cada recarga.
+                    </p>
+                    <div class="d-flex flex-wrap gap-3">
+                      <button type="button" class="btn btn-terracotta" data-scroll-add="crema-2en1-estrella">
+                        <i class="bi bi-bag-plus me-2"></i>Añadir Crema 2 en 1 al carrito
+                      </button>
+                      <a href="pages/productos/index.html" class="btn btn-outline-light rounded-pill px-4">
+                        Ver todo el catálogo
+                      </a>
+                    </div>
+                  </article>
+                </div>
+
+                <div class="d-flex flex-wrap gap-2 mt-4 pt-3 border-top border-white border-opacity-10">
+                  <button type="button" class="apple-dot-btn is-active" data-stage-jump="0">1. Tarro</button>
+                  <button type="button" class="apple-dot-btn" data-stage-jump="1">2. Apertura</button>
+                  <button type="button" class="apple-dot-btn" data-stage-jump="2">3. 2 Fórmulas</button>
+                  <button type="button" class="apple-dot-btn" data-stage-jump="3">4. Recargable</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="appleScrollHint" class="apple-scroll-hint d-none d-lg-flex">
+            <span>Desliza suavemente</span>
+            <i class="bi bi-mouse"></i>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -283,7 +438,7 @@
          ===================================================================== -->
     <section class="py-5 bg-cream-soft border-top border-bottom">
       <div class="container">
-        <div class="text-center mx-auto mb-5" style="max-width: 720px;">
+        <div class="text-center mx-auto mb-5 reveal-up" style="max-width: 720px;">
           <span class="bella-eyebrow mb-2">Ciencia simple para piel seca</span>
           <h2 class="display-6 fw-bold mb-3">¿Por qué dos fórmulas en un mismo envase?</h2>
           <p class="text-cocoa mb-0">
@@ -292,14 +447,11 @@
           </p>
         </div>
 
-        <!-- Dos fórmulas -->
         <div class="row g-4 mb-5">
-          <div class="col-md-6">
+          <div class="col-md-6 reveal-up reveal-delay-1">
             <div class="bella-card p-4 h-100">
               <div class="d-flex align-items-center gap-3 mb-3">
-                <div class="formula-badge-icon">
-                  <i class="bi bi-brightness-high"></i>
-                </div>
+                <div class="formula-badge-icon"><i class="bi bi-brightness-high"></i></div>
                 <div>
                   <span class="badge rounded-pill text-bg-light border text-terracotta mb-1">Cámara 1</span>
                   <h3 class="h4 mb-0">Fórmula Rostro Completo (Cara)</h3>
@@ -316,12 +468,10 @@
             </div>
           </div>
 
-          <div class="col-md-6">
+          <div class="col-md-6 reveal-up reveal-delay-2">
             <div class="bella-card p-4 h-100">
               <div class="d-flex align-items-center gap-3 mb-3">
-                <div class="formula-badge-icon">
-                  <i class="bi bi-gem"></i>
-                </div>
+                <div class="formula-badge-icon"><i class="bi bi-gem"></i></div>
                 <div>
                   <span class="badge rounded-pill text-bg-light border text-terracotta mb-1">Cámara 2</span>
                   <h3 class="h4 mb-0">Fórmula Intensiva Pómulos</h3>
@@ -339,35 +489,28 @@
           </div>
         </div>
 
-        <!-- Tres ingredientes estrella -->
-        <div class="row g-4">
-          <div class="col-md-4">
+        <div class="row g-4 mb-5">
+          <div class="col-md-4 reveal-up reveal-delay-1">
             <div class="bella-card p-4 text-center h-100">
-              <div class="ingredient-icon-circle mx-auto mb-3">
-                <i class="bi bi-stars"></i>
-              </div>
+              <div class="ingredient-icon-circle mx-auto mb-3"><i class="bi bi-stars"></i></div>
               <h3 class="h5 mb-2">Colágeno Hidrolizado</h3>
               <p class="small text-cocoa mb-0">
                 Mejora la elasticidad y firmeza visible de la piel, ayudando a retener agua en la superficie facial.
               </p>
             </div>
           </div>
-          <div class="col-md-4">
+          <div class="col-md-4 reveal-up reveal-delay-2">
             <div class="bella-card p-4 text-center h-100">
-              <div class="ingredient-icon-circle mx-auto mb-3">
-                <i class="bi bi-droplet-fill"></i>
-              </div>
+              <div class="ingredient-icon-circle mx-auto mb-3"><i class="bi bi-droplet-fill"></i></div>
               <h3 class="h5 mb-2">Aceite de Coco Virgen</h3>
               <p class="small text-cocoa mb-0">
                 Rico en ácidos grasos emolientes que suavizan asperezas al instante y sellan la hidratación.
               </p>
             </div>
           </div>
-          <div class="col-md-4">
+          <div class="col-md-4 reveal-up reveal-delay-3">
             <div class="bella-card p-4 text-center h-100">
-              <div class="ingredient-icon-circle mx-auto mb-3">
-                <i class="bi bi-sun-fill"></i>
-              </div>
+              <div class="ingredient-icon-circle mx-auto mb-3"><i class="bi bi-sun-fill"></i></div>
               <h3 class="h5 mb-2">Vitamina D</h3>
               <p class="small text-cocoa mb-0">
                 Favorece la reparación de la barrera cutánea y aporta vitalidad a las pieles apagadas o resecas.
@@ -375,698 +518,32 @@
             </div>
           </div>
         </div>
-      </div>
-    </section>
 
-    <!-- =====================================================================
-         SECCIÓN DE PRODUCTOS
-         ===================================================================== -->
-    <section id="productos" class="py-5">
-      <div class="container py-2">
-        <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-end gap-3 mb-4">
-          <div>
-            <span class="bella-eyebrow mb-2">Catálogo BellaSkin</span>
-            <h2 class="display-6 fw-bold mb-1">Nuestros Productos</h2>
-            <p class="text-cocoa mb-0">
-              Fórmulas pensadas para combatir la resequedad facial con envases responsables.
-            </p>
-          </div>
-
-          <!-- Filtros por categoría -->
-          <div class="d-flex flex-wrap gap-2" role="group" aria-label="Filtrar productos por categoría">
-            <button type="button" class="filter-pill active" data-category="all">Todos</button>
-            <button type="button" class="filter-pill" data-category="estrella">2 en 1 Estrella</button>
-            <button type="button" class="filter-pill" data-category="recargas">Recargas</button>
-            <button type="button" class="filter-pill" data-category="complementos">Complementos</button>
-          </div>
-        </div>
-
-        <!-- Grid dinámico de productos (renderizado desde js/app.js) -->
-        <div id="productsGrid" class="row g-4"></div>
-      </div>
-    </section>
-
-    <!-- =====================================================================
-         SECCIÓN SOBRE NOSOTROS
-         ===================================================================== -->
-    <section id="nosotros" class="py-5 bg-champagne-soft border-top border-bottom">
-      <div class="container py-2">
-        <div class="row align-items-center g-5">
-          <div class="col-lg-5">
-            <div class="about-img-frame">
-              <img
-                src="assets/images/about-studio.png"
-                alt="Mesa artesanal de formulación botánica BellaSkin con aceite de coco y tarros terracota"
-              />
-            </div>
-          </div>
-
-          <div class="col-lg-7">
-            <span class="bella-eyebrow mb-2">Sobre Nosotros</span>
-            <h2 class="display-6 fw-bold mb-3">Nacimos para simplificar el cuidado de la piel seca</h2>
-            <p class="text-cocoa mb-4">
-              <strong>BellaSkin</strong> surgió al notar un problema cotidiano: quienes sufren de resequedad facial
-              terminaban comprando tres o cuatro frascos distintos para el rostro y los pómulos, acumulando plástico
-              innecesario. Diseñamos una solución honesta y práctica: <strong>una crema con dos fórmulas en un mismo
-              envase recargable</strong>, elaborada localmente con colágeno, aceite de coco y vitamina D.
-            </p>
-
-            <!-- Misión y Visión (fácilmente editables) -->
-            <div class="row g-3 mb-4">
-              <div class="col-md-6">
-                <div class="mission-card h-100">
-                  <h3 class="h5 fw-bold mb-2">
-                    <i class="bi bi-bullseye text-terracotta me-2"></i>Nuestra Misión
-                  </h3>
-                  <p class="small text-cocoa mb-0">
-                    Brindar hidratación facial efectiva contra la resequedad mediante fórmulas duales de colágeno,
-                    aceite de coco y vitamina D, reduciendo residuos plásticos con envases recargables accesibles.
-                  </p>
-                </div>
-              </div>
-              <div class="col-md-6">
-                <div class="vision-card h-100">
-                  <h3 class="h5 fw-bold mb-2">
-                    <i class="bi bi-eye text-terracotta me-2"></i>Nuestra Visión
-                  </h3>
-                  <p class="small text-cocoa mb-0">
-                    Consolidarnos como la marca referente en cosmética funcional 2 en 1 de nuestra región, demostrando
-                    que el cuidado personal consciente puede ser simple, cercano y sostenible.
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            <!-- Valores en íconos -->
-            <div class="row g-3">
-              <div class="col-6 col-sm-3">
-                <div class="bella-card p-3 text-center h-100">
-                  <i class="bi bi-recycle fs-4 text-terracotta d-block mb-1"></i>
-                  <span class="small fw-bold">Recargable</span>
-                </div>
-              </div>
-              <div class="col-6 col-sm-3">
-                <div class="bella-card p-3 text-center h-100">
-                  <i class="bi bi-heart-pulse fs-4 text-terracotta d-block mb-1"></i>
-                  <span class="small fw-bold">Anti-resequedad</span>
-                </div>
-              </div>
-              <div class="col-6 col-sm-3">
-                <div class="bella-card p-3 text-center h-100">
-                  <i class="bi bi-layers-fill fs-4 text-terracotta d-block mb-1"></i>
-                  <span class="small fw-bold">Fórmula 2 en 1</span>
-                </div>
-              </div>
-              <div class="col-6 col-sm-3">
-                <div class="bella-card p-3 text-center h-100">
-                  <i class="bi bi-patch-check fs-4 text-terracotta d-block mb-1"></i>
-                  <span class="small fw-bold">Hecha aquí</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- =====================================================================
-         SECCIÓN CARRITO DE COMPRAS, FACTURACIÓN FINAL Y FORMAS DE PAGO
-         ===================================================================== -->
-    <section id="carrito" class="py-5">
-      <div class="container py-2">
-        <div class="text-center mx-auto mb-5" style="max-width: 720px;">
-          <span class="bella-eyebrow mb-2">Tu Pedido BellaSkin</span>
-          <h2 class="display-6 fw-bold mb-2">Carrito de Compras y Facturación</h2>
-          <p class="text-cocoa mb-0">
-            Revisa tus productos, completa tus datos de facturación y elige tu forma de pago favorita:
-            <strong>QR, Transferencia Bancaria o Criptomonedas</strong>.
+        <div class="bella-card p-4 p-md-5 text-center bg-champagne-soft reveal-scale">
+          <h2 class="h3 fw-bold mb-2">¿Lista para probar tu fórmula 2 en 1?</h2>
+          <p class="text-cocoa mb-4">
+            Explora nuestro catálogo completo de cremas, cápsulas recargables y sérums o arma tu pedido por pasos.
           </p>
-        </div>
-
-        <div class="row g-4 align-items-start">
-          <!-- Columna Izquierda: Carrito + Resumen -->
-          <div class="col-lg-6">
-            <div class="bella-card p-4">
-              <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom">
-                <h3 class="h4 mb-0">
-                  <i class="bi bi-bag-check text-terracotta me-2"></i>Productos Seleccionados
-                </h3>
-                <button
-                  type="button"
-                  id="clearCartBtn"
-                  class="btn btn-sm btn-link text-danger text-decoration-none p-0 d-none"
-                >
-                  <i class="bi bi-trash me-1"></i>Vaciar carrito
-                </button>
-              </div>
-
-              <!-- Contenedor dinámico del carrito -->
-              <div id="cartItemsContainer" class="d-flex flex-column gap-3 mb-4"></div>
-
-              <!-- Resumen de totales -->
-              <div class="bg-cream-soft rounded-4 p-3 border">
-                <div class="d-flex justify-content-between small text-cocoa mb-2">
-                  <span>Subtotal</span>
-                  <span id="cartSubtotal" class="fw-semibold text-dark">$0.00</span>
-                </div>
-                <div class="d-flex justify-content-between small text-cocoa mb-2">
-                  <span>Envío (gratis desde <span id="freeShippingGoal">$35.00</span>)</span>
-                  <span id="cartShipping" class="fw-semibold text-dark">$0.00</span>
-                </div>
-                <hr class="my-2" />
-                <div class="d-flex justify-content-between align-items-center">
-                  <span class="fw-bold fs-5">Total a pagar</span>
-                  <span id="cartTotal" class="product-price mb-0">$0.00</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Columna Derecha: Facturación Final + Formas de Pago -->
-          <div class="col-lg-6">
-            <div class="bella-card p-4">
-              <h3 class="h4 mb-3 pb-2 border-bottom">
-                <i class="bi bi-receipt-cutoff text-terracotta me-2"></i>Facturación Final y Pago
-              </h3>
-
-              <form id="checkoutForm" novalidate>
-                <div class="row g-3 mb-4">
-                  <div class="col-md-7">
-                    <label for="billName" class="form-label small fw-semibold">Nombre completo / Razón Social *</label>
-                    <input
-                      type="text"
-                      class="form-control"
-                      id="billName"
-                      placeholder="Ej. Ana María López"
-                      required
-                    />
-                  </div>
-                  <div class="col-md-5">
-                    <label for="billTaxId" class="form-label small fw-semibold">NIT / CI *</label>
-                    <input
-                      type="text"
-                      class="form-control"
-                      id="billTaxId"
-                      placeholder="Ej. 7845123"
-                      required
-                    />
-                  </div>
-                  <div class="col-md-6">
-                    <label for="billEmail" class="form-label small fw-semibold">Correo electrónico *</label>
-                    <input
-                      type="email"
-                      class="form-control"
-                      id="billEmail"
-                      placeholder="ana@ejemplo.com"
-                      required
-                    />
-                  </div>
-                  <div class="col-md-6">
-                    <label for="billPhone" class="form-label small fw-semibold">Teléfono / WhatsApp *</label>
-                    <input
-                      type="tel"
-                      class="form-control"
-                      id="billPhone"
-                      placeholder="+591 700 00000"
-                      required
-                    />
-                  </div>
-                  <div class="col-12">
-                    <label for="billAddress" class="form-label small fw-semibold">Dirección de entrega *</label>
-                    <input
-                      type="text"
-                      class="form-control"
-                      id="billAddress"
-                      placeholder="Calle, número, zona y referencia"
-                      required
-                    />
-                  </div>
-                </div>
-
-                <!-- Selector de Métodos de Pago -->
-                <div class="mb-3">
-                  <span class="form-label small fw-semibold d-block mb-2">Selecciona tu forma de pago *</span>
-                  <div class="row g-2">
-                    <div class="col-4">
-                      <input
-                        type="radio"
-                        class="btn-check"
-                        name="paymentMethod"
-                        id="payQR"
-                        value="qr"
-                        checked
-                      />
-                      <label class="payment-option-card d-block" for="payQR">
-                        <i class="bi bi-qr-code-scan fs-4 text-terracotta d-block mb-1"></i>
-                        <span class="small fw-bold d-block">Pago QR</span>
-                      </label>
-                    </div>
-
-                    <div class="col-4">
-                      <input
-                        type="radio"
-                        class="btn-check"
-                        name="paymentMethod"
-                        id="payBank"
-                        value="bank"
-                      />
-                      <label class="payment-option-card d-block" for="payBank">
-                        <i class="bi bi-bank fs-4 text-terracotta d-block mb-1"></i>
-                        <span class="small fw-bold d-block">Transferencia</span>
-                      </label>
-                    </div>
-
-                    <div class="col-4">
-                      <input
-                        type="radio"
-                        class="btn-check"
-                        name="paymentMethod"
-                        id="payCrypto"
-                        value="crypto"
-                      />
-                      <label class="payment-option-card d-block" for="payCrypto">
-                        <i class="bi bi-currency-bitcoin fs-4 text-terracotta d-block mb-1"></i>
-                        <span class="small fw-bold d-block">Criptomonedas</span>
-                      </label>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- Panel 1: QR -->
-                <div id="panelPayQR" class="payment-panel mb-4">
-                  <div class="row align-items-center g-3">
-                    <div class="col-sm-5 text-center">
-                      <div class="qr-box">
-                        <!-- QR ilustrativo listo para reemplazar por tu imagen QR bancaria real -->
-                        <svg width="118" height="118" viewBox="0 0 100 100" role="img" aria-label="Código QR BellaSkin">
-                          <rect width="100" height="100" fill="#FFFFFF" />
-                          <rect x="6" y="6" width="26" height="26" fill="none" stroke="#2E221B" stroke-width="6" />
-                          <rect x="14" y="14" width="10" height="10" fill="#B05739" />
-                          <rect x="68" y="6" width="26" height="26" fill="none" stroke="#2E221B" stroke-width="6" />
-                          <rect x="76" y="14" width="10" height="10" fill="#B05739" />
-                          <rect x="6" y="68" width="26" height="26" fill="none" stroke="#2E221B" stroke-width="6" />
-                          <rect x="14" y="76" width="10" height="10" fill="#B05739" />
-                          <path d="M40 8h8v8h-8zM52 14h8v8h-8zM40 24h10v6H40zM10 42h8v8h-8zM24 46h10v8H24zM42 40h16v16H42zM66 40h10v8H66zM82 42h10v10H82zM40 64h10v10H40zM56 60h12v8H56zM74 58h14v12H74zM44 80h14v12H44zM66 78h10v14H66zM82 76h10v16H82z" fill="#2E221B" />
-                        </svg>
-                        <span class="small fw-bold text-terracotta mt-1" id="qrLiveAmount">$0.00</span>
-                      </div>
-                    </div>
-                    <div class="col-sm-7">
-                      <h4 class="h6 fw-bold mb-1">Pago rápido con QR</h4>
-                      <p class="small text-cocoa mb-2">
-                        Escanea desde tu app bancaria o billetera móvil. El monto total se actualiza
-                        automáticamente con tu carrito.
-                      </p>
-                      <label for="qrRef" class="form-label small fw-semibold mb-1">Nro. de operación (opcional)</label>
-                      <input type="text" id="qrRef" class="form-control form-control-sm" placeholder="Ej. QR-90241" />
-                    </div>
-                  </div>
-                </div>
-
-                <!-- Panel 2: Transferencia Bancaria -->
-                <div id="panelPayBank" class="payment-panel mb-4 d-none">
-                  <h4 class="h6 fw-bold mb-2">Datos para Transferencia Bancaria</h4>
-                  <div class="small text-cocoa mb-2">
-                    <div><strong>Banco:</strong> <span id="bankNameDisplay">Banco Nacional BellaSkin</span></div>
-                    <div><strong>Titular:</strong> <span id="bankHolderDisplay">BellaSkin Cosmética Natural</span></div>
-                  </div>
-                  <label class="form-label small fw-semibold mb-1">Número de Cuenta / CCI</label>
-                  <div class="copy-field-box mb-2">
-                    <span id="bankAccountDisplay">1000-4589-2210-98</span>
-                    <button
-                      type="button"
-                      class="btn btn-sm btn-outline-terracotta py-0 px-2 copy-btn"
-                      data-copy-target="bankAccountDisplay"
-                    >
-                      <i class="bi bi-clipboard"></i> Copiar
-                    </button>
-                  </div>
-                  <label for="bankRef" class="form-label small fw-semibold mb-1">Nro. de comprobante (opcional)</label>
-                  <input type="text" id="bankRef" class="form-control form-control-sm" placeholder="Ej. TRF-44512" />
-                </div>
-
-                <!-- Panel 3: Criptomonedas -->
-                <div id="panelPayCrypto" class="payment-panel mb-4 d-none">
-                  <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
-                    <h4 class="h6 fw-bold mb-0">Pago con Criptomonedas</h4>
-                    <span class="badge rounded-pill text-bg-warning text-dark" id="cryptoEquivalent">0.00 USDT</span>
-                  </div>
-
-                  <label for="cryptoCoinSelect" class="form-label small fw-semibold mb-1">Red / Moneda</label>
-                  <select id="cryptoCoinSelect" class="form-select form-select-sm mb-2">
-                    <option value="USDT">USDT (Red TRC-20)</option>
-                    <option value="BTC">Bitcoin (BTC)</option>
-                    <option value="ETH">Ethereum (ETH - ERC-20)</option>
-                  </select>
-
-                  <label class="form-label small fw-semibold mb-1">Dirección de Wallet</label>
-                  <div class="copy-field-box mb-2">
-                    <span id="cryptoWalletDisplay">TBellaSkinDemoWalletTRC20x98A7F</span>
-                    <button
-                      type="button"
-                      class="btn btn-sm btn-outline-terracotta py-0 px-2 copy-btn"
-                      data-copy-target="cryptoWalletDisplay"
-                    >
-                      <i class="bi bi-clipboard"></i> Copiar
-                    </button>
-                  </div>
-
-                  <label for="cryptoHash" class="form-label small fw-semibold mb-1">Hash de transacción (TxID opcional)</label>
-                  <input type="text" id="cryptoHash" class="form-control form-control-sm" placeholder="0x... / TxID" />
-                </div>
-
-                <button type="submit" id="checkoutBtn" class="btn btn-terracotta w-100 btn-lg">
-                  <i class="bi bi-bag-check-fill me-2"></i>Comprar ahora y generar factura
-                </button>
-              </form>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- =====================================================================
-         SECCIÓN DE CONTACTO + GOOGLE MAPS
-         ===================================================================== -->
-    <section id="contacto" class="py-5 bg-cream-soft border-top">
-      <div class="container py-2">
-        <div class="text-center mx-auto mb-5" style="max-width: 680px;">
-          <span class="bella-eyebrow mb-2">Hablemos</span>
-          <h2 class="display-6 fw-bold mb-2">Contacto y Puntos de Atención</h2>
-          <p class="text-cocoa mb-0">
-            ¿Quieres asesoría sobre el cuidado para cara y pómulos, pedir tu muestra gratis o hacer un pedido al por mayor? Escríbenos.
-          </p>
-        </div>
-
-        <div class="row g-4">
-          <!-- Información de contacto + Mapa -->
-          <div class="col-lg-6">
-            <div class="row g-3 mb-4">
-              <div class="col-sm-6">
-                <div class="bella-card p-3 h-100">
-                  <i class="bi bi-geo-alt-fill text-terracotta fs-4 mb-2 d-block"></i>
-                  <h3 class="h6 fw-bold mb-1">Dirección Física</h3>
-                  <!-- Reemplaza con tu dirección real -->
-                  <p class="small text-cocoa mb-0">Av. Principal #123, Zona Central, Santa Cruz</p>
-                </div>
-              </div>
-              <div class="col-sm-6">
-                <div class="bella-card p-3 h-100">
-                  <i class="bi bi-telephone-fill text-terracotta fs-4 mb-2 d-block"></i>
-                  <h3 class="h6 fw-bold mb-1">Teléfono / WhatsApp</h3>
-                  <!-- Reemplaza con tu número real -->
-                  <p class="small text-cocoa mb-0">+591 700 00000</p>
-                </div>
-              </div>
-              <div class="col-sm-6">
-                <div class="bella-card p-3 h-100">
-                  <i class="bi bi-envelope-fill text-terracotta fs-4 mb-2 d-block"></i>
-                  <h3 class="h6 fw-bold mb-1">Correo Electrónico</h3>
-                  <p class="small text-cocoa mb-0">hola@bellaskin.com</p>
-                </div>
-              </div>
-              <div class="col-sm-6">
-                <div class="bella-card p-3 h-100">
-                  <i class="bi bi-clock-fill text-terracotta fs-4 mb-2 d-block"></i>
-                  <h3 class="h6 fw-bold mb-1">Horarios</h3>
-                  <p class="small text-cocoa mb-0">Lun a Sáb: 09:00 - 19:00</p>
-                </div>
-              </div>
-            </div>
-
-            <!-- Google Maps Embed (reemplazable con tu ubicación exacta) -->
-            <div class="map-wrapper">
-              <iframe
-                title="Ubicación de BellaSkin en Google Maps"
-                src="https://www.google.com/maps?q=Santa%20Cruz%20de%20la%20Sierra%2C%20Bolivia&output=embed"
-                loading="lazy"
-                referrerpolicy="no-referrer-when-downgrade"
-                allowfullscreen
-              ></iframe>
-            </div>
-          </div>
-
-          <!-- Formulario de mensaje -->
-          <div class="col-lg-6">
-            <div class="bella-card p-4 h-100">
-              <h3 class="h4 mb-3">Envíanos un mensaje</h3>
-              <form id="contactForm" novalidate>
-                <div class="mb-3">
-                  <label for="contactName" class="form-label small fw-semibold">Tu nombre *</label>
-                  <input type="text" class="form-control" id="contactName" placeholder="Ej. Camila Rojas" required />
-                </div>
-                <div class="row g-3 mb-3">
-                  <div class="col-sm-6">
-                    <label for="contactEmail" class="form-label small fw-semibold">Tu correo *</label>
-                    <input type="email" class="form-control" id="contactEmail" placeholder="camila@correo.com" required />
-                  </div>
-                  <div class="col-sm-6">
-                    <label for="contactSubject" class="form-label small fw-semibold">Asunto</label>
-                    <select id="contactSubject" class="form-select">
-                      <option value="Consulta de producto">Consulta sobre crema 2 en 1</option>
-                      <option value="Muestra gratis">Solicitar muestra gratis</option>
-                      <option value="Recargas">Información de recargas</option>
-                      <option value="Distribuidores">Ventas por mayor</option>
-                    </select>
-                  </div>
-                </div>
-                <div class="mb-3">
-                  <label for="contactMessage" class="form-label small fw-semibold">Mensaje *</label>
-                  <textarea
-                    class="form-control"
-                    id="contactMessage"
-                    rows="5"
-                    placeholder="Cuéntanos sobre tu tipo de piel o cualquier duda sobre BellaSkin..."
-                    required
-                  ></textarea>
-                </div>
-                <button type="submit" class="btn btn-terracotta w-100">
-                  <i class="bi bi-send-fill me-2"></i>Enviar mensaje
-                </button>
-              </form>
-
-              <div id="contactSuccessAlert" class="alert alert-success mt-3 mb-0 d-none" role="alert">
-                <i class="bi bi-check-circle-fill me-2"></i>
-                ¡Gracias por escribirnos! Hemos recibido tu mensaje y nuestro equipo de BellaSkin te responderá muy pronto.
-              </div>
-            </div>
+          <div class="d-flex flex-wrap justify-content-center gap-3">
+            <a href="pages/productos/index.html" class="btn btn-terracotta btn-lg">
+              <i class="bi bi-grid-fill me-2"></i>Ir a Productos
+            </a>
+            <a href="pages/carrito/index.html" class="btn btn-outline-terracotta btn-lg">
+              <i class="bi bi-bag-heart me-2"></i>Ir al Carrito
+            </a>
           </div>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- =====================================================================
-       FOOTER
-       ===================================================================== -->
-  <footer class="footer-bellaskin pt-5 pb-4">
-    <div class="container">
-      <div class="row g-4 pb-4 border-bottom border-secondary border-opacity-25">
-        <div class="col-lg-4">
-          <div class="d-flex align-items-center gap-2 mb-3">
-            <img src="assets/favicon.svg" alt="BellaSkin Logo" width="36" height="36" />
-            <span class="fs-4 fw-bold font-serif text-white">Bella<span class="text-warning">Skin</span></span>
-          </div>
-          <p class="small text-white-50 mb-3">
-            Una crema. Dos cuidados. Cero envases de más. Fórmulas con colágeno, aceite de coco y vitamina D para
-            proteger tu rostro y pómulos de la resequedad.
-          </p>
-          <p class="small text-warning mb-0">
-            <i class="bi bi-info-circle me-1"></i>Haz una prueba de parche antes de usar.
-          </p>
-        </div>
-
-        <div class="col-sm-6 col-lg-2">
-          <h4 class="h6 text-white fw-bold mb-3">Navegación</h4>
-          <ul class="list-unstyled small d-flex flex-column gap-2 mb-0">
-            <li><a href="#inicio">Inicio</a></li>
-            <li><a href="#productos">Productos</a></li>
-            <li><a href="#nosotros">Sobre Nosotros</a></li>
-            <li><a href="#contacto">Contacto</a></li>
-            <li><a href="#carrito">Carrito</a></li>
-          </ul>
-        </div>
-
-        <div class="col-sm-6 col-lg-3">
-          <h4 class="h6 text-white fw-bold mb-3">Contacto</h4>
-          <ul class="list-unstyled small text-white-50 d-flex flex-column gap-2 mb-0">
-            <li><i class="bi bi-geo-alt me-2 text-warning"></i>Av. Principal #123, Santa Cruz</li>
-            <li><i class="bi bi-telephone me-2 text-warning"></i>+591 700 00000</li>
-            <li><i class="bi bi-envelope me-2 text-warning"></i>hola@bellaskin.com</li>
-          </ul>
-        </div>
-
-        <div class="col-lg-3">
-          <h4 class="h6 text-white fw-bold mb-3">Síguenos</h4>
-          <div class="d-flex gap-2 mb-3">
-            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-circle-link" aria-label="Instagram">
-              <i class="bi bi-instagram"></i>
-            </a>
-            <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="social-circle-link" aria-label="Facebook">
-              <i class="bi bi-facebook"></i>
-            </a>
-            <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer" class="social-circle-link" aria-label="TikTok">
-              <i class="bi bi-tiktok"></i>
-            </a>
-            <a
-              href="https://wa.me/59170000000"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="social-circle-link"
-              aria-label="WhatsApp"
-            >
-              <i class="bi bi-whatsapp"></i>
-            </a>
-          </div>
-          <p class="small text-white-50 mb-0">
-            Aceptamos QR, Transferencia Bancaria y Criptomonedas.
-          </p>
-        </div>
-      </div>
-
-      <div class="d-flex flex-column flex-sm-row justify-content-between align-items-center pt-3 small text-white-50">
-        <span>&copy; 2026 BellaSkin. Todos los derechos reservados.</span>
-        <span>Hecho con cuidado para tu piel y el planeta.</span>
-      </div>
-    </div>
-  </footer>
-
-  <!-- =====================================================================
-       MODAL: DETALLE RÁPIDO DE PRODUCTO
-       ===================================================================== -->
-  <div class="modal fade" id="productModal" tabindex="-1" aria-labelledby="productModalTitle" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered modal-lg">
-      <div class="modal-content rounded-4 border-0 overflow-hidden">
-        <div class="modal-body p-0">
-          <div class="row g-0">
-            <div class="col-md-5 bg-cream">
-              <img id="modalProdImg" src="" alt="" class="w-100 h-100 object-fit-cover" style="min-height: 260px;" />
-            </div>
-            <div class="col-md-7 p-4 d-flex flex-column">
-              <div class="d-flex justify-content-between align-items-start mb-2">
-                <span id="modalProdBadge" class="badge rounded-pill text-bg-warning text-dark"></span>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
-              </div>
-              <h3 id="modalProdTitle" class="h4 fw-bold mb-2"></h3>
-              <p id="modalProdDesc" class="text-cocoa small mb-3"></p>
-              <div id="modalProdBenefits" class="small text-cocoa mb-3"></div>
-              <div class="mt-auto d-flex justify-content-between align-items-center pt-3 border-top">
-                <span id="modalProdPrice" class="product-price mb-0"></span>
-                <button type="button" id="modalAddToCartBtn" class="btn btn-terracotta">
-                  <i class="bi bi-bag-plus me-2"></i>Añadir al carrito
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- =====================================================================
-       MODAL: FACTURA FINAL DIGITAL
-       ===================================================================== -->
-  <div class="modal fade" id="invoiceModal" tabindex="-1" aria-labelledby="invoiceModalTitle" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered modal-lg">
-      <div class="modal-content rounded-4 border-0">
-        <div class="modal-header border-bottom bg-cream-soft">
-          <div>
-            <span class="small text-terracotta fw-bold text-uppercase">Comprobante de Compra</span>
-            <h3 id="invoiceModalTitle" class="h4 fw-bold mb-0">Factura Final BellaSkin</h3>
-          </div>
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
-        </div>
-
-        <div class="modal-body p-4" id="invoiceBodyContent"></div>
-
-        <div class="modal-footer bg-cream-soft border-top">
-          <button type="button" class="btn btn-outline-terracotta" onclick="window.print()">
-            <i class="bi bi-printer me-2"></i>Imprimir / Guardar PDF
-          </button>
-          <button type="button" class="btn btn-terracotta" data-bs-dismiss="modal">Listo</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- =====================================================================
-       TOASTS DE NOTIFICACIÓN
-       ===================================================================== -->
-  <div class="toast-container position-fixed top-0 end-0 p-3" style="z-index: 1080;">
-    <div id="bellaToast" class="toast toast-bellaskin border-0" role="status" aria-live="polite" aria-atomic="true">
-      <div class="d-flex align-items-center p-2">
-        <div class="toast-body small fw-semibold" id="bellaToastText">Producto añadido al carrito.</div>
-        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Cerrar"></button>
-      </div>
-    </div>
-  </div>
-
-  <!-- =====================================================================
-       CHATBOT FLOTANTE: BELLABOT
-       ===================================================================== -->
-  <div id="chatbotWidget" class="chatbot-container">
-    <div id="chatbotWindow" class="chatbot-window d-none" role="dialog" aria-label="Asistente virtual BellaBot">
-      <div class="chatbot-header">
-        <div class="d-flex align-items-center gap-2">
-          <img src="assets/favicon.svg" alt="BellaBot" width="28" height="28" />
-          <div>
-            <div class="fw-bold small lh-1">BellaBot IA</div>
-            <div class="text-white-50" style="font-size: 0.72rem;">Asesora de piel BellaSkin</div>
-          </div>
-        </div>
-        <button
-          type="button"
-          id="closeChatbotBtn"
-          class="btn btn-sm text-white p-1 border-0"
-          aria-label="Cerrar chat"
-        >
-          <i class="bi bi-x-lg"></i>
-        </button>
-      </div>
-
-      <div id="chatbotMessages" class="chatbot-messages"></div>
-
-      <div class="chat-quick-replies" aria-label="Preguntas rápidas">
-        <button type="button" class="chat-chip" data-query="¿Cómo funciona el 2 en 1?">¿Cómo funciona el 2 en 1?</button>
-        <button type="button" class="chat-chip" data-query="Ingredientes y resequedad">Ingredientes</button>
-        <button type="button" class="chat-chip" data-query="Métodos de pago y envío">Pagos y envío</button>
-        <button type="button" class="chat-chip" data-query="Quiero pedir muestra gratis">Muestra gratis</button>
-      </div>
-
-      <form id="chatbotForm" class="p-2 bg-white border-top d-flex gap-2">
-        <input
-          type="text"
-          id="chatbotInput"
-          class="form-control form-control-sm"
-          placeholder="Pregúntame sobre tu piel..."
-          aria-label="Escribe tu pregunta para BellaBot"
-          autocomplete="off"
-        />
-        <button type="submit" class="btn btn-terracotta btn-sm px-3" aria-label="Enviar mensaje">
-          <i class="bi bi-send-fill"></i>
-        </button>
-      </form>
-    </div>
-
-    <button
-      type="button"
-      id="openChatbotBtn"
-      class="chatbot-toggle-btn"
-      aria-label="Abrir asistente BellaBot"
-    >
-      <i class="bi bi-chat-dots-fill fs-5"></i>
-      <span>¿Dudas? Chatea con BellaBot</span>
-    </button>
-  </div>
-
-  <!-- Bootstrap 5.3.3 JS Bundle -->
   <script
     src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
     integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
     crossorigin="anonymous"
   ></script>
-
-  <!-- Lógica BellaSkin -->
-  <script src="js/app.js" defer></script>
+  <script src="shared/js/core.js" defer></script>
+  <script src="shared/js/layout.js" defer></script>
+  <script src="pages/inicio/inicio.js" defer></script>
 </body>
 </html>

@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="original">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Carrito y Checkout — BellaSkin</title>
+  <meta name="description" content="Finaliza tu compra por pasos en BellaSkin: selección de productos, mapa interactivo de entrega y pago por QR, transferencia bancaria o criptomonedas." />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="../../shared/css/base.css" />
+  <link rel="stylesheet" href="carrito.css" />
+</head>
+<body data-base-path="../.." data-page="carrito" data-layout="store">
+  <main class="py-5">
+    <section id="carrito" class="container py-2">
+      <div class="text-center mx-auto mb-4" style="max-width: 720px;">
+        <span class="bella-eyebrow mb-2">Compra por pasos</span>
+        <h1 class="display-5 fw-bold mb-2">Tu Carrito y Checkout BellaSkin</h1>
+        <p class="text-cocoa mb-0">
+          Selecciona tus productos, marca tu calle o avenida en el mapa y paga por QR, transferencia o criptomonedas.
+        </p>
+      </div>
+
+      <!-- Stepper estilo AliExpress -->
+      <div class="ali-stepper mb-4">
+        <div class="ali-step-line">
+          <div id="wizardStepperFill" class="ali-step-fill"></div>
+        </div>
+        <button type="button" class="ali-step-node is-active" data-step-node="1">
+          <span class="ali-step-circle">1</span>
+          <span class="ali-step-label">Carrito</span>
+        </button>
+        <button type="button" class="ali-step-node" data-step-node="2">
+          <span class="ali-step-circle">2</span>
+          <span class="ali-step-label">Envío y Mapa</span>
+        </button>
+        <button type="button" class="ali-step-node" data-step-node="3">
+          <span class="ali-step-circle">3</span>
+          <span class="ali-step-label">Pago</span>
+        </button>
+        <button type="button" class="ali-step-node" data-step-node="4">
+          <span class="ali-step-circle">4</span>
+          <span class="ali-step-label">Confirmación</span>
+        </button>
+      </div>
+
+      <div class="row g-4 align-items-start">
+        <div id="wizardMainCol" class="col-lg-8">
+          <!-- PASO 1: CARRITO -->
+          <div id="wizardStep1" class="wizard-step-panel card border-0 rounded-4 shadow-sm p-3 p-md-4">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+              <div class="d-flex align-items-center gap-2">
+                <input id="selectAllCart" class="form-check-input ali-checkbox m-0" type="checkbox" />
+                <label for="selectAllCart" class="fw-bold small mb-0">
+                  Seleccionar todos (<span id="cartTotalUnits">0</span>)
+                </label>
+              </div>
+              <div class="d-flex align-items-center gap-2">
+                <button id="deleteSelectedBtn" type="button" class="btn btn-sm btn-outline-danger rounded-pill d-none">
+                  <i class="bi bi-trash3 me-1"></i>Eliminar seleccionados
+                </button>
+                <button id="clearCartBtn" type="button" class="btn btn-sm btn-outline-secondary rounded-pill d-none">
+                  Vaciar todo
+                </button>
+              </div>
+            </div>
+
+            <div id="shippingProgressWrap" class="ali-shipping-progress mb-3 d-none">
+              <div class="d-flex justify-content-between align-items-center small mb-1 gap-2">
+                <span id="shippingProgressMsg">Agrega productos para envío estándar gratis</span>
+                <span class="fw-bold text-terracotta">Meta: <span id="freeShippingGoal">$35.00</span></span>
+              </div>
+              <div class="progress rounded-pill" style="height: 8px;">
+                <div id="shippingProgressFill" class="progress-bar bg-terracotta-bar" style="width: 0%;"></div>
+              </div>
+            </div>
+
+            <div class="ali-store-bar d-flex justify-content-between align-items-center mb-3 small">
+              <span><i class="bi bi-shop-window text-terracotta me-1"></i><strong>Tienda Oficial BellaSkin</strong> · Fórmulas 2 en 1</span>
+              <span class="text-success fw-semibold"><i class="bi bi-shield-check me-1"></i>Envío protegido</span>
+            </div>
+
+            <div id="cartItemsContainer" class="vstack gap-3 mb-3"></div>
+
+            <div class="d-flex justify-content-between align-items-center pt-2 border-top flex-wrap gap-2">
+              <a href="../productos/index.html" class="btn btn-sm btn-outline-terracotta">
+                <i class="bi bi-plus-circle me-1"></i>Seguir agregando productos
+              </a>
+              <button id="goToStep2Btn" type="button" class="btn btn-terracotta">
+                Continuar al envío <i class="bi bi-arrow-right ms-1"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- PASO 2: ENVÍO, MAPA Y FACTURACIÓN -->
+          <div id="wizardStep2" class="wizard-step-panel card border-0 rounded-4 shadow-sm p-3 p-md-4 d-none">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <div>
+                <span class="bella-eyebrow mb-1">Paso 2 de 4</span>
+                <h2 class="h4 fw-bold mb-0">Dirección de Entrega y Facturación</h2>
+              </div>
+              <span class="badge rounded-pill text-bg-light border text-dark">
+                <i class="bi bi-lock-fill text-terracotta me-1"></i>Sesión verificada
+              </span>
+            </div>
+
+            <form id="step2Fields" novalidate class="row g-3">
+              <div class="col-md-6">
+                <label for="billName" class="form-label small fw-semibold">Nombre o Razón Social *</label>
+                <input id="billName" type="text" class="form-control" required placeholder="Ej. Ana María López" />
+              </div>
+              <div class="col-md-6">
+                <label for="billTaxId" class="form-label small fw-semibold">NIT / Cédula de Identidad *</label>
+                <input id="billTaxId" type="text" class="form-control" required placeholder="Ej. 7845123" />
+              </div>
+              <div class="col-md-6">
+                <label for="billEmail" class="form-label small fw-semibold">Correo para Factura *</label>
+                <input id="billEmail" type="email" class="form-control" required placeholder="tu@correo.com" />
+              </div>
+              <div class="col-md-6">
+                <label for="billPhone" class="form-label small fw-semibold">WhatsApp / Teléfono *</label>
+                <input id="billPhone" type="tel" class="form-control" required placeholder="+591 700 00000" />
+              </div>
+              <div class="col-md-5">
+                <label for="billCity" class="form-label small fw-semibold">Departamento *</label>
+                <select id="billCity" class="form-select" required>
+                  <option value="Santa Cruz" selected>Santa Cruz</option>
+                  <option value="La Paz">La Paz</option>
+                  <option value="Cochabamba">Cochabamba</option>
+                  <option value="Tarija">Tarija</option>
+                  <option value="Chuquisaca">Chuquisaca</option>
+                  <option value="Oruro">Oruro</option>
+                  <option value="Potosí">Potosí</option>
+                  <option value="Beni">Beni</option>
+                  <option value="Pando">Pando</option>
+                </select>
+              </div>
+              <div class="col-md-7">
+                <label for="billAddress" class="form-label small fw-semibold">Dirección escrita / Referencia *</label>
+                <input id="billAddress" type="text" class="form-control" required placeholder="Calle, avenida, número de casa y zona" />
+              </div>
+
+              <!-- Mapa interactivo sin mostrar latitud/longitud numérica -->
+              <div class="col-12">
+                <div class="delivery-map-card">
+                  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+                    <div>
+                      <div class="fw-bold small"><i class="bi bi-pin-map-fill text-terracotta me-1"></i>Marca tu punto exacto en el mapa</div>
+                      <div class="small text-cocoa">
+                        Ubicación marcada: <strong id="selectedLocationLabel">Cargando mapa...</strong>
+                      </div>
+                    </div>
+                    <div class="d-flex gap-2">
+                      <button id="useMyLocationBtn" type="button" class="btn btn-sm btn-outline-terracotta">
+                        <i class="bi bi-crosshair me-1"></i>Usar mi ubicación GPS
+                      </button>
+                      <a id="openPinMapsLink" href="https://www.google.com/maps?q=-17.783327,-63.182140" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-secondary rounded-pill">
+                        <i class="bi bi-box-arrow-up-right me-1"></i>Google Maps
+                      </a>
+                    </div>
+                  </div>
+                  <div id="deliveryMap" class="delivery-map-canvas"></div>
+                  <input id="billLat" type="hidden" value="-17.783327" />
+                  <input id="billLng" type="hidden" value="-63.182140" />
+                </div>
+              </div>
+
+              <div class="col-12">
+                <label for="billNote" class="form-label small fw-semibold">Nota para el repartidor (opcional)</label>
+                <input id="billNote" type="text" class="form-control" placeholder="Ej. Portón café, tocar timbre o entregar en recepción" />
+              </div>
+
+              <div class="col-12">
+                <label class="form-label small fw-semibold d-block mb-2">Modalidad de envío</label>
+                <div class="row g-2">
+                  <div class="col-md-4">
+                    <input class="btn-check" type="radio" name="shippingMethod" id="shipStandard" value="standard" checked />
+                    <label class="shipping-option-card d-block h-100" for="shipStandard">
+                      <div class="fw-bold small"><i class="bi bi-truck text-terracotta me-1"></i>Estándar (24–48 h)</div>
+                      <div class="small text-cocoa">$4.50 (Gratis desde $35)</div>
+                    </label>
+                  </div>
+                  <div class="col-md-4">
+                    <input class="btn-check" type="radio" name="shippingMethod" id="shipExpress" value="express" />
+                    <label class="shipping-option-card d-block h-100" for="shipExpress">
+                      <div class="fw-bold small"><i class="bi bi-lightning-charge-fill text-warning me-1"></i>Express (Hoy 2–4 h)</div>
+                      <div class="small text-cocoa">$6.50 prioritario</div>
+                    </label>
+                  </div>
+                  <div class="col-md-4">
+                    <input class="btn-check" type="radio" name="shippingMethod" id="shipPickup" value="pickup" />
+                    <label class="shipping-option-card d-block h-100" for="shipPickup">
+                      <div class="fw-bold small"><i class="bi bi-shop text-success me-1"></i>Retiro en tienda</div>
+                      <div class="small text-cocoa">$0.00 · Gratis</div>
+                    </label>
+                  </div>
+                </div>
+              </div>
+            </form>
+
+            <div class="d-flex justify-content-between align-items-center pt-3 mt-3 border-top">
+              <button id="backToStep1Btn" type="button" class="btn btn-outline-secondary rounded-pill">
+                <i class="bi bi-arrow-left me-1"></i>Volver al carrito
+              </button>
+              <button id="goToStep3Btn" type="button" class="btn btn-terracotta">
+                Continuar al pago <i class="bi bi-arrow-right ms-1"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- PASO 3: MÉTODOS DE PAGO -->
+          <div id="wizardStep3" class="wizard-step-panel card border-0 rounded-4 shadow-sm p-3 p-md-4 d-none">
+            <div class="d-flex justify-content-between align-items-start gap-2 mb-3">
+              <div>
+                <span class="bella-eyebrow mb-1">Paso 3 de 4</span>
+                <h2 class="h4 fw-bold mb-0">Forma de Pago</h2>
+              </div>
+              <button id="editStep2Btn" type="button" class="btn btn-sm btn-outline-terracotta">
+                <i class="bi bi-pencil me-1"></i>Editar envío
+              </button>
+            </div>
+
+            <div id="step3ShippingSummary" class="p-3 bg-cream-soft rounded-4 border small mb-4"></div>
+
+            <div class="row g-2 mb-3">
+              <div class="col-md-4">
+                <input class="btn-check" type="radio" name="paymentMethod" id="payQR" value="qr" checked />
+                <label class="payment-option-card d-block" for="payQR">
+                  <i class="bi bi-qr-code-scan fs-3 text-terracotta d-block mb-1"></i>
+                  <div class="fw-bold small">Pago por QR</div>
+                  <div class="small text-cocoa">Inmediato · Sin comisión</div>
+                </label>
+              </div>
+              <div class="col-md-4">
+                <input class="btn-check" type="radio" name="paymentMethod" id="payBank" value="bank" />
+                <label class="payment-option-card d-block" for="payBank">
+                  <i class="bi bi-bank fs-3 text-terracotta d-block mb-1"></i>
+                  <div class="fw-bold small">Transferencia</div>
+                  <div class="small text-cocoa">Banco / Caja ahorros</div>
+                </label>
+              </div>
+              <div class="col-md-4">
+                <input class="btn-check" type="radio" name="paymentMethod" id="payCrypto" value="crypto" />
+                <label class="payment-option-card d-block" for="payCrypto">
+                  <i class="bi bi-currency-bitcoin fs-3 text-terracotta d-block mb-1"></i>
+                  <div class="fw-bold small">Criptomonedas</div>
+                  <div class="small text-cocoa">USDT / USDC / BTC</div>
+                </label>
+              </div>
+            </div>
+
+            <!-- Panel QR -->
+            <div id="panelPayQR" class="payment-panel mb-3">
+              <div class="row g-3 align-items-center">
+                <div class="col-sm-auto text-center">
+                  <div class="qr-box">
+                    <svg width="118" height="118" viewBox="0 0 120 120" aria-label="Código QR BellaSkin">
+                      <rect width="120" height="120" fill="#ffffff" />
+                      <rect x="10" y="10" width="32" height="32" fill="none" stroke="#2E221B" stroke-width="6" />
+                      <rect x="20" y="20" width="12" height="12" fill="#B05739" />
+                      <rect x="78" y="10" width="32" height="32" fill="none" stroke="#2E221B" stroke-width="6" />
+                      <rect x="88" y="20" width="12" height="12" fill="#B05739" />
+                      <rect x="10" y="78" width="32" height="32" fill="none" stroke="#2E221B" stroke-width="6" />
+                      <rect x="20" y="88" width="12" height="12" fill="#B05739" />
+                      <rect x="52" y="14" width="8" height="8" fill="#2E221B" />
+                      <rect x="52" y="30" width="12" height="8" fill="#2E221B" />
+                      <rect x="48" y="48" width="24" height="24" rx="4" fill="#B05739" />
+                      <rect x="14" y="54" width="14" height="8" fill="#2E221B" />
+                      <rect x="82" y="54" width="24" height="8" fill="#2E221B" />
+                      <rect x="54" y="84" width="12" height="22" fill="#2E221B" />
+                      <rect x="78" y="82" width="28" height="10" fill="#2E221B" />
+                      <rect x="94" y="96" width="12" height="14" fill="#B05739" />
+                    </svg>
+                    <div class="small fw-bold mt-2">Importe: <span id="qrLiveAmount" class="text-terracotta">$0.00</span></div>
+                  </div>
+                </div>
+                <div class="col-sm">
+                  <h3 class="h6 fw-bold mb-1">Escanea con tu app bancaria</h3>
+                  <p class="small text-cocoa mb-2">
+                    Compatible con cualquier billetera móvil o banco nacional. Ingresa el código de comprobante si ya realizaste el pago:
+                  </p>
+                  <input id="qrRef" type="text" class="form-control form-control-sm" placeholder="N° de comprobante QR (opcional)" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Panel Banco -->
+            <div id="panelPayBank" class="payment-panel mb-3 d-none">
+              <div class="row g-2 small mb-2">
+                <div class="col-md-4">
+                  <span class="text-cocoa d-block">Banco</span>
+                  <div class="copy-field-box">
+                    <span id="bankNameDisplay">Banco Unión / Cuenta BellaSkin</span>
+                    <button type="button" class="btn btn-sm btn-link p-0 copy-btn" data-copy-target="bankNameDisplay" aria-label="Copiar banco">
+                      <i class="bi bi-clipboard"></i>
+                    </button>
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <span class="text-cocoa d-block">Número de cuenta</span>
+                  <div class="copy-field-box">
+                    <span id="bankAccountDisplay">10000048291045</span>
+                    <button type="button" class="btn btn-sm btn-link p-0 copy-btn" data-copy-target="bankAccountDisplay" aria-label="Copiar cuenta">
+                      <i class="bi bi-clipboard"></i>
+                    </button>
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <span class="text-cocoa d-block">Titular</span>
+                  <div class="copy-field-box">
+                    <span id="bankHolderDisplay">BellaSkin Emprendimiento</span>
+                    <button type="button" class="btn btn-sm btn-link p-0 copy-btn" data-copy-target="bankHolderDisplay" aria-label="Copiar titular">
+                      <i class="bi bi-clipboard"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <input id="bankRef" type="text" class="form-control form-control-sm" placeholder="N° de operación o referencia bancaria (opcional)" />
+            </div>
+
+            <!-- Panel Cripto -->
+            <div id="panelPayCrypto" class="payment-panel mb-3 d-none">
+              <div class="row g-2 align-items-center mb-2">
+                <div class="col-sm-5">
+                  <label for="cryptoCoinSelect" class="form-label small fw-semibold mb-1">Red / Moneda</label>
+                  <select id="cryptoCoinSelect" class="form-select form-select-sm">
+                    <option value="USDT" selected>USDT (TRC20 / BEP20)</option>
+                    <option value="USDC">USDC (Polygon / Base)</option>
+                    <option value="BTC">Bitcoin (BTC)</option>
+                  </select>
+                </div>
+                <div class="col-sm-7">
+                  <span class="small text-cocoa d-block mb-1">Equivalente exacto a transferir:</span>
+                  <span id="cryptoEquivalent" class="badge rounded-pill text-bg-dark fs-6 px-3 py-2">0.00 USDT</span>
+                </div>
+              </div>
+              <div class="copy-field-box mb-2">
+                <span id="cryptoWalletDisplay">TRx89BellaSkin2en1RecargableUSDT7742Q</span>
+                <button type="button" class="btn btn-sm btn-link p-0 copy-btn" data-copy-target="cryptoWalletDisplay" aria-label="Copiar wallet">
+                  <i class="bi bi-clipboard"></i>
+                </button>
+              </div>
+              <input id="cryptoHash" type="text" class="form-control form-control-sm" placeholder="Hash de transacción TxID (opcional)" />
+            </div>
+
+            <div class="d-flex justify-content-between align-items-center pt-3 border-top">
+              <button id="backToStep2Btn" type="button" class="btn btn-outline-secondary rounded-pill">
+                <i class="bi bi-arrow-left me-1"></i>Volver al envío
+              </button>
+              <button id="confirmPayBtn" type="button" class="btn btn-terracotta btn-lg">
+                <i class="bi bi-bag-check-fill me-2"></i>Confirmar y pagar ahora
+              </button>
+            </div>
+          </div>
+
+          <!-- PASO 4: CONFIRMACIÓN Y FACTURA -->
+          <div id="wizardStep4" class="wizard-step-panel card border-0 rounded-4 shadow-sm p-4 p-md-5 d-none">
+            <div id="step4ConfirmationContent"></div>
+          </div>
+        </div>
+
+        <!-- RESUMEN LATERAL STICKY -->
+        <div id="wizardSummaryCol" class="col-lg-4">
+          <div class="card border-0 rounded-4 shadow-sm p-4 ali-summary-sticky">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <h2 class="h5 fw-bold mb-0">Resumen del Pedido</h2>
+              <span id="summaryCountPill" class="badge rounded-pill text-bg-warning text-dark">0 selec.</span>
+            </div>
+
+            <div id="summaryThumbs" class="d-flex flex-wrap gap-2 mb-3 pb-3 border-bottom"></div>
+
+            <!-- Cupones -->
+            <div class="mb-3">
+              <label for="couponInput" class="form-label small fw-semibold mb-1">Cupón promocional</label>
+              <div class="input-group input-group-sm mb-2">
+                <input id="couponInput" type="text" class="form-control" placeholder="BELLA10, ENVIOGRATIS, NAVIDAD15" />
+                <button id="applyCouponBtn" type="button" class="btn btn-outline-terracotta">Aplicar</button>
+              </div>
+              <div class="d-flex flex-wrap gap-1 mb-2">
+                <button type="button" class="coupon-quick-chip" data-quick-coupon="BELLA10">BELLA10</button>
+                <button type="button" class="coupon-quick-chip" data-quick-coupon="ENVIOGRATIS">ENVIOGRATIS</button>
+                <button type="button" class="coupon-quick-chip" data-quick-coupon="NAVIDAD15">NAVIDAD15</button>
+              </div>
+              <div id="appliedCouponBadge" class="d-none badge rounded-pill text-bg-success d-inline-flex align-items-center gap-2">
+                <span id="appliedCouponCode"></span>
+                <button id="removeCouponBtn" type="button" class="btn-close btn-close-white" style="font-size: 0.6rem;" aria-label="Quitar cupón"></button>
+              </div>
+            </div>
+
+            <div class="vstack gap-2 small pb-3 mb-3 border-bottom">
+              <div class="d-flex justify-content-between">
+                <span class="text-cocoa">Subtotal</span>
+                <span id="cartSubtotal" class="fw-semibold">$0.00</span>
+              </div>
+              <div id="cartDiscountRow" class="d-flex justify-content-between text-success d-none">
+                <span>Descuento cupón</span>
+                <span id="cartDiscount" class="fw-semibold">-$0.00</span>
+              </div>
+              <div class="d-flex justify-content-between">
+                <span id="shippingMethodLabel" class="text-cocoa">Envío estándar (24–48 h)</span>
+                <span id="cartShipping" class="fw-semibold">$0.00</span>
+              </div>
+            </div>
+
+            <div class="d-flex justify-content-between align-items-baseline mb-3">
+              <span class="fw-bold fs-5">Total a pagar</span>
+              <span id="cartTotal" class="fw-bold fs-3 text-terracotta">$0.00</span>
+            </div>
+
+            <button id="summaryPrimaryBtn" type="button" class="btn btn-terracotta w-100 py-2 mb-3">
+              Continuar al envío (0) <i class="bi bi-arrow-right ms-1"></i>
+            </button>
+
+            <div class="ali-protection-box small text-cocoa">
+              <div class="fw-bold text-dark mb-1"><i class="bi bi-shield-check text-terracotta me-1"></i>Compra Protegida BellaSkin</div>
+              Envase sellado de fábrica, fórmulas frescas con colágeno, coco y vitamina D y soporte por WhatsApp.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
+  <script src="../../shared/js/core.js" defer></script>
+  <script src="../../shared/js/layout.js" defer></script>
+  <script src="carrito.js" defer></script>
+</body>
+</html>

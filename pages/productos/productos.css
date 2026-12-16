@@ -1,0 +1,113 @@
+/* ==========================================================================
+   Página Productos — Catálogo, Filtros, Tarjetas y Exportación Visual
+   ========================================================================== */
+
+.product-card {
+  background-color: var(--bella-white);
+  border: 1px solid var(--bella-border);
+  border-radius: 1.35rem;
+  overflow: hidden;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.product-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--bella-shadow-lg);
+  border-color: var(--bella-terracotta-light);
+}
+
+.product-img-wrap {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--bella-cream);
+}
+
+.product-img-wrap img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.product-card:hover .product-img-wrap img {
+  transform: scale(1.04);
+}
+
+.product-badge-top {
+  position: absolute;
+  top: 0.85rem;
+  left: 0.85rem;
+  background-color: var(--bella-terracotta);
+  color: #FFFFFF;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  letter-spacing: 0.03em;
+}
+
+.filter-pill {
+  border: 1.5px solid var(--bella-border);
+  background-color: var(--bella-white);
+  color: var(--bella-espresso);
+  font-weight: 600;
+  font-size: 0.9rem;
+  border-radius: 999px;
+  padding: 0.45rem 1.15rem;
+  transition: all 0.2s ease;
+}
+
+.filter-pill:hover,
+.filter-pill.active {
+  background-color: var(--bella-terracotta);
+  border-color: var(--bella-terracotta);
+  color: #FFFFFF;
+}
+
+/* Exportación de Catálogo Visual */
+.catalog-sheet-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  margin-bottom: 1.25rem;
+  border-bottom: 2px solid var(--bella-border);
+}
+
+.catalog-export-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.catalog-export-card {
+  display: flex;
+  gap: 0.9rem;
+  padding: 0.85rem;
+  background-color: var(--bella-cream-soft);
+  border: 1px solid var(--bella-border);
+  border-radius: 1rem;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.catalog-export-img {
+  width: 118px;
+  height: 118px;
+  border-radius: 0.75rem;
+  object-fit: cover;
+  border: 1px solid var(--bella-border);
+  flex-shrink: 0;
+  background-color: var(--bella-cream);
+}
+
+@media (max-width: 767.98px) {
+  .catalog-export-grid { grid-template-columns: 1fr; }
+  .catalog-export-card { flex-direction: column; }
+  .catalog-export-img { width: 100%; height: 180px; }
+}

@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="original">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BellaSkin | Panel de Administrador</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  <link rel="stylesheet" href="../../shared/css/base.css" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body data-base-path="../.." data-page="admin" data-layout="admin">
+  <div id="snowContainer" class="snow-container" aria-hidden="true"></div>
+
+  <!-- PANTALLA 1: LOGIN EXCLUSIVO DE ADMINISTRADOR -->
+  <div id="adminAuthGate" class="admin-gate-wrapper d-none">
+    <div class="bella-card p-4 p-md-5 w-100" style="max-width: 440px;">
+      <div class="text-center mb-4">
+        <div class="d-inline-flex align-items-center gap-2 mb-2">
+          <img src="../../assets/favicon.svg" alt="BellaSkin" width="42" height="42" />
+          <span class="brand-wordmark fs-3">
+            <span class="bella">Bella</span><span class="skin">Skin</span>
+          </span>
+        </div>
+        <span class="bella-eyebrow d-inline-block mb-2">Acceso Restringido</span>
+        <h1 class="h3 fw-bold mb-1">Portal de Administrador</h1>
+        <p class="small text-cocoa mb-0">
+          Inicia sesión con cuenta de administrador para gestionar inventario, personal y pedidos.
+        </p>
+      </div>
+
+      <form id="adminPageLoginForm" novalidate>
+        <div class="mb-3">
+          <label for="adminLoginEmail" class="form-label small fw-semibold">Correo de administrador *</label>
+          <input type="email" id="adminLoginEmail" class="form-control" placeholder="admin@bellaskin.com" required />
+        </div>
+        <div class="mb-3">
+          <label for="adminLoginPassword" class="form-label small fw-semibold">Contraseña *</label>
+          <input type="password" id="adminLoginPassword" class="form-control" placeholder="••••••••" minlength="4" required />
+        </div>
+        <button type="submit" class="btn btn-terracotta w-100 mb-2">
+          <i class="bi bi-shield-lock-fill me-2"></i>Entrar al Panel Admin
+        </button>
+      </form>
+
+      <button type="button" id="adminPageDemoBtn" class="btn btn-dark rounded-pill w-100 btn-sm mb-3">
+        <i class="bi bi-lightning-charge me-1"></i>Entrar como Administrador (Demo)
+      </button>
+
+      <div class="text-center pt-2 border-top">
+        <a href="../../index.html" class="small text-terracotta fw-semibold text-decoration-none">
+          <i class="bi bi-arrow-left me-1"></i>Volver a la tienda BellaSkin
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- PANTALLA 2: APLICACIÓN COMPLETA DE ADMINISTRADOR -->
+  <div id="adminAppShell" class="admin-shell d-none">
+    <aside class="admin-sidebar d-none d-lg-flex flex-column justify-content-between p-3">
+      <div>
+        <a href="../../index.html" class="d-flex align-items-center gap-2 text-decoration-none px-2 py-2 mb-4">
+          <img src="../../assets/favicon.svg" alt="BellaSkin" width="36" height="36" />
+          <div>
+            <div class="brand-wordmark fs-5 lh-1">
+              <span class="bella">Bella</span><span class="skin">Skin</span>
+            </div>
+            <div class="text-cocoa" style="font-size: 0.72rem;">Centro de Control</div>
+          </div>
+        </a>
+
+        <div class="small text-uppercase fw-bold text-cocoa px-2 mb-2" style="font-size: 0.7rem; letter-spacing: 0.06em;">
+          Administración
+        </div>
+
+        <nav class="d-flex flex-column gap-1" aria-label="Navegación de administrador">
+          <button type="button" class="admin-sidebar-btn is-active" data-admin-section="orders">
+            <i class="bi bi-truck"></i>
+            <span>Gestión de Pedidos</span>
+            <span id="sidebarOrdersCount" class="badge rounded-pill text-bg-warning text-dark ms-auto">0</span>
+          </button>
+          <button type="button" class="admin-sidebar-btn" data-admin-section="inventory">
+            <i class="bi bi-box-seam"></i>
+            <span>Inventario</span>
+            <span id="sidebarProductsCount" class="badge rounded-pill text-bg-light border text-dark ms-auto">0</span>
+          </button>
+          <button type="button" class="admin-sidebar-btn" data-admin-section="staff">
+            <i class="bi bi-people-fill"></i>
+            <span>Personal</span>
+            <span id="sidebarStaffCount" class="badge rounded-pill text-bg-light border text-dark ms-auto">0</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="pt-3 border-top d-flex flex-column gap-2">
+        <a href="../../index.html" class="btn btn-sm btn-outline-terracotta w-100">
+          <i class="bi bi-shop me-1"></i>Ver Tienda
+        </a>
+        <button type="button" id="sidebarLogoutBtn" class="btn btn-sm btn-outline-danger rounded-pill w-100">
+          <i class="bi bi-box-arrow-right me-1"></i>Cerrar Sesión
+        </button>
+      </div>
+    </aside>
+
+    <div class="admin-main d-flex flex-column">
+      <header class="admin-topbar">
+        <div class="container-fluid px-3 px-lg-4 py-2 d-flex align-items-center justify-content-between gap-2">
+          <div class="d-flex align-items-center gap-2 min-w-0">
+            <img src="../../assets/favicon.svg" alt="BellaSkin" width="30" height="30" class="d-lg-none" />
+            <div>
+              <span class="small text-terracotta fw-bold text-uppercase d-none d-sm-block lh-1" style="font-size: 0.7rem;">
+                Panel de Control Exclusivo
+              </span>
+              <h1 id="adminSectionTitle" class="h4 fw-bold mb-0 text-truncate">Gestión de Pedidos</h1>
+            </div>
+          </div>
+
+          <div class="d-flex align-items-center gap-2">
+            <span id="adminDeptPill" class="nav-dept-pill d-none d-md-inline-flex">
+              <i class="bi bi-geo-alt-fill"></i>
+              <span id="adminDeptText">Santa Cruz</span>
+            </span>
+
+            <div class="dropdown">
+              <button
+                type="button"
+                id="adminAvatarBtn"
+                class="profile-avatar-btn"
+                data-bs-toggle="dropdown"
+                data-bs-auto-close="outside"
+                aria-expanded="false"
+                aria-label="Perfil de administrador"
+              >
+                <span id="adminAvatarInitials">AB</span>
+              </button>
+
+              <div class="dropdown-menu dropdown-menu-end profile-dropdown-card p-0 border-0 shadow-lg">
+                <div class="profile-dropdown-header">
+                  <div id="adminCardAvatar" class="profile-avatar-lg">AB</div>
+                  <div class="min-w-0">
+                    <div class="d-flex align-items-center gap-1">
+                      <div id="adminCardName" class="fw-bold text-dark text-truncate">Admin BellaSkin</div>
+                      <span class="badge rounded-pill text-bg-danger" style="font-size: 0.65rem;">Admin</span>
+                    </div>
+                    <div id="adminCardEmail" class="small text-cocoa text-truncate mb-1">admin@bellaskin.com</div>
+                    <span class="profile-dept-badge">
+                      <i class="bi bi-geo-alt-fill"></i>
+                      <span id="adminCardDept">Santa Cruz</span>
+                    </span>
+                  </div>
+                </div>
+
+                <div class="px-3 py-2 border-top">
+                  <div class="small fw-semibold text-cocoa mb-2">Tema</div>
+                  <div class="profile-theme-grid" role="group" aria-label="Cambiar tema">
+                    <button type="button" class="profile-theme-box is-active" data-theme-choice="original">
+                      <i class="bi bi-sun-fill"></i>
+                      <span>Claro</span>
+                    </button>
+                    <button type="button" class="profile-theme-box" data-theme-choice="christmas">
+                      <i class="bi bi-snow2"></i>
+                      <span>Navidad</span>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="p-2 border-top">
+                  <a href="../../index.html" class="profile-menu-item text-decoration-none">
+                    <i class="bi bi-shop text-terracotta"></i>
+                    <span>Ir a la tienda pública</span>
+                  </a>
+                  <button type="button" id="adminLogoutBtn" class="profile-logout-btn">
+                    <i class="bi bi-box-arrow-right"></i>
+                    <span>Cerrar Sesión</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="d-lg-none px-3 pb-2 d-flex flex-wrap gap-2 border-top pt-2">
+          <button type="button" class="filter-pill active py-1 px-3 small" data-admin-section="orders">Pedidos</button>
+          <button type="button" class="filter-pill py-1 px-3 small" data-admin-section="inventory">Inventario</button>
+          <button type="button" class="filter-pill py-1 px-3 small" data-admin-section="staff">Personal</button>
+          <a href="../../index.html" class="btn btn-sm btn-outline-terracotta py-1 px-3 ms-auto">Tienda</a>
+        </div>
+      </header>
+
+      <main class="container-fluid px-3 px-lg-4 py-4 flex-grow-1">
+        <div class="row g-3 mb-4">
+          <div class="col-6 col-xl-3">
+            <div class="admin-kpi-card">
+              <span class="admin-kpi-icon"><i class="bi bi-cash-coin"></i></span>
+              <div>
+                <div class="small text-cocoa">Ventas Totales</div>
+                <div id="kpiRevenue" class="h5 fw-bold mb-0">$0.00</div>
+              </div>
+            </div>
+          </div>
+          <div class="col-6 col-xl-3">
+            <div class="admin-kpi-card">
+              <span class="admin-kpi-icon"><i class="bi bi-bag-check"></i></span>
+              <div>
+                <div class="small text-cocoa">Pedidos</div>
+                <div id="kpiOrders" class="h5 fw-bold mb-0">0</div>
+              </div>
+            </div>
+          </div>
+          <div class="col-6 col-xl-3">
+            <div class="admin-kpi-card">
+              <span class="admin-kpi-icon"><i class="bi bi-boxes"></i></span>
+              <div>
+                <div class="small text-cocoa">Unidades en Stock</div>
+                <div id="kpiInventory" class="h5 fw-bold mb-0">0</div>
+              </div>
+            </div>
+          </div>
+          <div class="col-6 col-xl-3">
+            <div class="admin-kpi-card">
+              <span class="admin-kpi-icon"><i class="bi bi-people-fill"></i></span>
+              <div>
+                <div class="small text-cocoa">Personal Activo</div>
+                <div id="kpiStaff" class="h5 fw-bold mb-0">0</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SECCIÓN 1: GESTIÓN DE PEDIDOS Y DESPACHO DE DELIVERYS -->
+        <section id="sectionOrders">
+          <div class="bella-card p-3 mb-3">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+              <div>
+                <h2 class="h6 fw-bold mb-0">
+                  <i class="bi bi-bicycle text-terracotta me-1"></i>Deliverys / Repartidores Activos
+                </h2>
+                <span class="small text-cocoa">
+                  Haz clic en un repartidor para filtrar sus pedidos asignados o asigna uno abajo en cada orden.
+                </span>
+              </div>
+              <button type="button" id="goAddDeliveryBtn" class="btn btn-sm btn-outline-terracotta">
+                <i class="bi bi-person-plus me-1"></i>Registrar Delivery
+              </button>
+            </div>
+            <div id="adminDeliveryRoster" class="d-flex flex-wrap gap-2"></div>
+          </div>
+
+          <div class="bella-card p-3 mb-3 d-flex flex-wrap gap-2 align-items-center justify-content-between">
+            <div class="input-group input-group-sm" style="max-width: 340px;">
+              <span class="input-group-text bg-white"><i class="bi bi-search"></i></span>
+              <input type="text" id="adminOrderSearch" class="form-control" placeholder="Buscar por orden, cliente, correo o ciudad..." />
+            </div>
+            <div class="d-flex flex-wrap gap-2">
+              <select id="adminOrderDeliveryFilter" class="form-select form-select-sm" style="width: auto; min-width: 190px;">
+                <option value="all">Todos los deliverys</option>
+                <option value="unassigned">Sin delivery asignado</option>
+              </select>
+              <select id="adminOrderStatusFilter" class="form-select form-select-sm" style="width: auto; min-width: 170px;">
+                <option value="all">Todos los estados</option>
+                <option value="confirmado">Confirmado</option>
+                <option value="preparando">Preparando</option>
+                <option value="en_camino">En camino</option>
+                <option value="entregado">Entregado</option>
+              </select>
+            </div>
+          </div>
+          <div id="adminOrdersList" class="d-flex flex-column gap-3"></div>
+        </section>
+
+        <!-- SECCIÓN 2: INVENTARIO Y PRODUCTOS -->
+        <section id="sectionInventory" class="d-none">
+          <div class="row g-4 align-items-start">
+            <div class="col-lg-4">
+              <div class="bella-card p-3 p-md-4">
+                <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom">
+                  <h2 id="invFormTitle" class="h6 fw-bold mb-0">Agregar / Editar Producto</h2>
+                  <button type="button" id="resetInventoryBtn" class="btn btn-sm btn-link text-cocoa p-0">
+                    Restaurar base
+                  </button>
+                </div>
+                <form id="adminProductForm" novalidate>
+                  <input type="hidden" id="invEditId" />
+                  <div class="mb-2">
+                    <label for="invName" class="form-label small fw-semibold mb-1">Nombre del producto *</label>
+                    <input type="text" id="invName" class="form-control form-control-sm" placeholder="Ej. Crema Facial Nocturna" required />
+                  </div>
+                  <div class="row g-2 mb-2">
+                    <div class="col-6">
+                      <label for="invCategory" class="form-label small fw-semibold mb-1">Categoría *</label>
+                      <select id="invCategory" class="form-select form-select-sm" required>
+                        <option value="estrella">2 en 1 Estrella</option>
+                        <option value="recargas">Recargas</option>
+                        <option value="complementos">Complementos</option>
+                      </select>
+                    </div>
+                    <div class="col-6">
+                      <label for="invBadge" class="form-label small fw-semibold mb-1">Etiqueta *</label>
+                      <input type="text" id="invBadge" class="form-control form-control-sm" placeholder="Ej. Nuevo" required />
+                    </div>
+                  </div>
+                  <div class="row g-2 mb-2">
+                    <div class="col-6">
+                      <label for="invPrice" class="form-label small fw-semibold mb-1">Precio ($) *</label>
+                      <input type="number" step="0.5" min="0.5" id="invPrice" class="form-control form-control-sm" placeholder="24.00" required />
+                    </div>
+                    <div class="col-6">
+                      <label for="invStock" class="form-label small fw-semibold mb-1">Stock (unidades) *</label>
+                      <input type="number" min="0" step="1" id="invStock" class="form-control form-control-sm" placeholder="20" required />
+                    </div>
+                  </div>
+                  <div class="mb-2">
+                    <label for="invTags" class="form-label small fw-semibold mb-1">Ingredientes / Tags (coma)</label>
+                    <input type="text" id="invTags" class="form-control form-control-sm" placeholder="Colágeno, Aceite de Coco, Vitamina D" />
+                  </div>
+                  <div class="mb-2">
+                    <label for="invImageSelect" class="form-label small fw-semibold mb-1">Imagen de estudio</label>
+                    <select id="invImageSelect" class="form-select form-select-sm">
+                      <option value="assets/images/prod-duo-estrella.png">Tarro Dual 2 en 1</option>
+                      <option value="assets/images/prod-recarga-pod.png">Cápsula Recargable</option>
+                      <option value="assets/images/prod-balsamo-pomulos.png">Bálsamo Pómulos</option>
+                      <option value="assets/images/prod-serum-vitd.png">Sérum Vitamina D</option>
+                      <option value="assets/images/prod-limpiador-coco.png">Limpiador de Coco</option>
+                      <option value="assets/images/prod-kit-ritual.png">Kit Ritual Completo</option>
+                    </select>
+                  </div>
+                  <div class="mb-2">
+                    <label for="invImageCustom" class="form-label small fw-semibold mb-1">O URL personalizada (opcional)</label>
+                    <input type="text" id="invImageCustom" class="form-control form-control-sm" placeholder="https://... o assets/images/..." />
+                  </div>
+                  <div class="mb-3">
+                    <label for="invDesc" class="form-label small fw-semibold mb-1">Descripción *</label>
+                    <textarea id="invDesc" rows="2" class="form-control form-control-sm" placeholder="Describe la fórmula y beneficios..." required></textarea>
+                  </div>
+                  <div class="d-flex gap-2">
+                    <button type="submit" id="invSubmitBtn" class="btn btn-terracotta btn-sm flex-grow-1">
+                      <i class="bi bi-plus-circle me-1"></i>Guardar en inventario
+                    </button>
+                    <button type="button" id="invCancelEditBtn" class="btn btn-outline-secondary btn-sm rounded-pill px-3 d-none">
+                      Cancelar
+                    </button>
+                  </div>
+                </form>
+              </div>
+            </div>
+
+            <div class="col-lg-8">
+              <div id="adminInventoryList" class="d-flex flex-column gap-2"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECCIÓN 3: GESTIÓN DE PERSONAL -->
+        <section id="sectionStaff" class="d-none">
+          <div class="row g-4 align-items-start">
+            <div class="col-lg-4">
+              <div class="bella-card p-3 p-md-4">
+                <h2 id="staffFormTitle" class="h6 fw-bold mb-3 pb-2 border-bottom">Registrar / Editar Personal</h2>
+                <form id="adminStaffForm" novalidate>
+                  <input type="hidden" id="staffEditId" />
+                  <div class="mb-2">
+                    <label for="staffName" class="form-label small fw-semibold mb-1">Nombre completo *</label>
+                    <input type="text" id="staffName" class="form-control form-control-sm" placeholder="Ej. Valeria Méndez" required />
+                  </div>
+                  <div class="row g-2 mb-2">
+                    <div class="col-6">
+                      <label for="staffRole" class="form-label small fw-semibold mb-1">Cargo *</label>
+                      <select id="staffRole" class="form-select form-select-sm" required>
+                        <option value="Delivery / Repartidor">Delivery / Repartidor</option>
+                        <option value="Repartidor Express">Repartidor Express</option>
+                        <option value="Asesora de Ventas">Asesora de Ventas</option>
+                        <option value="Formuladora / Laboratorio">Formuladora / Laboratorio</option>
+                        <option value="Encargado de Almacén">Encargado de Almacén</option>
+                        <option value="Administrador">Administrador</option>
+                      </select>
+                    </div>
+                    <div class="col-6">
+                      <label for="staffDept" class="form-label small fw-semibold mb-1">Sede / Dpto *</label>
+                      <select id="staffDept" class="form-select form-select-sm" required>
+                        <option value="Santa Cruz">Santa Cruz</option>
+                        <option value="La Paz">La Paz</option>
+                        <option value="Cochabamba">Cochabamba</option>
+                        <option value="Chuquisaca">Chuquisaca</option>
+                        <option value="Tarija">Tarija</option>
+                        <option value="Oruro">Oruro</option>
+                        <option value="Potosí">Potosí</option>
+                        <option value="Beni">Beni</option>
+                        <option value="Pando">Pando</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="row g-2 mb-2">
+                    <div class="col-6">
+                      <label for="staffPhone" class="form-label small fw-semibold mb-1">Teléfono *</label>
+                      <input type="tel" id="staffPhone" class="form-control form-control-sm" placeholder="+591 710 00000" required />
+                    </div>
+                    <div class="col-6">
+                      <label for="staffStatus" class="form-label small fw-semibold mb-1">Estado *</label>
+                      <select id="staffStatus" class="form-select form-select-sm" required>
+                        <option value="activo">Activo</option>
+                        <option value="inactivo">Inactivo</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="mb-3">
+                    <label for="staffEmail" class="form-label small fw-semibold mb-1">Correo laboral *</label>
+                    <input type="email" id="staffEmail" class="form-control form-control-sm" placeholder="valeria@bellaskin.com" required />
+                  </div>
+                  <div class="d-flex gap-2">
+                    <button type="submit" id="staffSubmitBtn" class="btn btn-terracotta btn-sm flex-grow-1">
+                      <i class="bi bi-person-plus me-1"></i>Guardar personal
+                    </button>
+                    <button type="button" id="staffCancelEditBtn" class="btn btn-outline-secondary btn-sm rounded-pill px-3 d-none">
+                      Cancelar
+                    </button>
+                  </div>
+                </form>
+              </div>
+            </div>
+
+            <div class="col-lg-8">
+              <div id="adminStaffList" class="d-flex flex-column gap-2"></div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Modal Factura -->
+  <div class="modal fade" id="invoiceModal" tabindex="-1" aria-labelledby="invoiceModalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content rounded-4 border-0">
+        <div class="modal-header border-bottom bg-cream-soft">
+          <div>
+            <span class="small text-terracotta fw-bold text-uppercase">Comprobante de Compra</span>
+            <h3 id="invoiceModalTitle" class="h4 fw-bold mb-0">Factura Final BellaSkin</h3>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body p-4" id="invoiceBodyContent"></div>
+        <div class="modal-footer bg-cream-soft border-top">
+          <button type="button" id="printInvoiceBtn" class="btn btn-outline-terracotta">
+            <i class="bi bi-printer me-2"></i>Imprimir / Guardar PDF
+          </button>
+          <button type="button" class="btn btn-terracotta" data-bs-dismiss="modal">Listo</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast y Contenedor de Impresión -->
+  <div class="toast-container position-fixed top-0 end-0 p-3" style="z-index: 1080;">
+    <div id="bellaToast" class="toast toast-bellaskin border-0" role="status" aria-live="polite" aria-atomic="true">
+      <div class="d-flex align-items-center p-2">
+        <div class="toast-body small fw-semibold" id="bellaToastText">Guardado.</div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Cerrar"></button>
+      </div>
+    </div>
+  </div>
+  <div id="printRoot" class="print-root" aria-hidden="true"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+  <script src="../../shared/js/core.js" defer></script>
+  <script src="../../shared/js/layout.js" defer></script>
+  <script src="admin.js" defer></script>
+</body>
+</html>

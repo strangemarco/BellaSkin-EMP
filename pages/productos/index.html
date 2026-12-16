@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="original">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BellaSkin | Catálogo de Productos</title>
+  <meta
+    name="description"
+    content="Explora el catálogo BellaSkin: Crema Dual 2 en 1 para rostro y pómulos, cápsulas recargables, bálsamos y sérums con colágeno, aceite de coco y vitamina D."
+  />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+    integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+    crossorigin="anonymous"
+  />
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+  />
+
+  <link rel="stylesheet" href="../../shared/css/base.css" />
+  <link rel="stylesheet" href="productos.css" />
+</head>
+<body data-base-path="../.." data-page="productos" data-layout="store">
+  <main class="py-5">
+    <div class="container py-2">
+      <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-end gap-3 mb-4">
+        <div>
+          <span class="bella-eyebrow mb-2">Catálogo BellaSkin</span>
+          <h1 class="display-6 fw-bold mb-1">Nuestros Productos</h1>
+          <p class="text-cocoa mb-0">
+            Fórmulas pensadas para combatir la resequedad facial con envases responsables.
+          </p>
+        </div>
+
+        <div class="d-flex flex-wrap align-items-center gap-2">
+          <div class="d-flex flex-wrap gap-2" role="group" aria-label="Filtrar productos por categoría">
+            <button type="button" class="filter-pill active" data-category="all">Todos</button>
+            <button type="button" class="filter-pill" data-category="estrella">2 en 1 Estrella</button>
+            <button type="button" class="filter-pill" data-category="recargas">Recargas</button>
+            <button type="button" class="filter-pill" data-category="complementos">Complementos</button>
+          </div>
+          <button type="button" id="openCatalogExportBtn" class="btn btn-outline-terracotta btn-sm px-3 ms-sm-2">
+            <i class="bi bi-file-earmark-arrow-down me-1"></i>Exportar Catálogo
+          </button>
+        </div>
+      </div>
+
+      <div id="productsGrid" class="row g-4"></div>
+    </div>
+  </main>
+
+  <!-- Modal: Detalle rápido de producto -->
+  <div class="modal fade" id="productModal" tabindex="-1" aria-labelledby="productModalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content rounded-4 border-0 overflow-hidden">
+        <div class="modal-body p-0">
+          <div class="row g-0">
+            <div class="col-md-5 bg-cream">
+              <img id="modalProdImg" src="" alt="" class="w-100 h-100 object-fit-cover" style="min-height: 260px;" />
+            </div>
+            <div class="col-md-7 p-4 d-flex flex-column">
+              <div class="d-flex justify-content-between align-items-start mb-2">
+                <span id="modalProdBadge" class="badge rounded-pill text-bg-warning text-dark"></span>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+              </div>
+              <h2 id="modalProdTitle" class="h4 fw-bold mb-2"></h2>
+              <p id="modalProdDesc" class="text-cocoa small mb-3"></p>
+              <div id="modalProdBenefits" class="small text-cocoa mb-3"></div>
+              <div class="mt-auto d-flex justify-content-between align-items-center pt-3 border-top">
+                <span id="modalProdPrice" class="product-price mb-0"></span>
+                <button type="button" id="modalAddToCartBtn" class="btn btn-terracotta">
+                  <i class="bi bi-bag-plus me-2"></i>Añadir al carrito
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Exportar Catálogo Visual -->
+  <div
+    class="modal fade"
+    id="catalogExportModal"
+    tabindex="-1"
+    aria-labelledby="catalogExportModalTitle"
+    aria-hidden="true"
+  >
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-xl">
+      <div class="modal-content rounded-4 border-0">
+        <div class="modal-header border-bottom bg-cream-soft">
+          <div>
+            <span class="small text-terracotta fw-bold text-uppercase">Lookbook &amp; Lista de Productos</span>
+            <h2 id="catalogExportModalTitle" class="h4 fw-bold mb-0">Exportar Catálogo BellaSkin</h2>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+
+        <div class="modal-body p-3 p-md-4 bg-cream">
+          <div class="bella-card p-3 mb-3 d-flex flex-wrap align-items-center justify-content-between gap-3">
+            <div class="d-flex flex-wrap align-items-center gap-3">
+              <div class="d-flex align-items-center gap-2">
+                <label for="exportScopeSelect" class="small fw-bold mb-0">Incluir:</label>
+                <select id="exportScopeSelect" class="form-select form-select-sm" style="width: auto;">
+                  <option value="all">Todo el catálogo</option>
+                  <option value="active">Solo categoría activa</option>
+                </select>
+              </div>
+              <div class="form-check form-check-inline m-0">
+                <input class="form-check-input" type="checkbox" id="exportIncludePrices" checked />
+                <label class="form-check-label small fw-semibold" for="exportIncludePrices">Mostrar precios</label>
+              </div>
+              <div class="form-check form-check-inline m-0">
+                <input class="form-check-input" type="checkbox" id="exportIncludeBenefits" checked />
+                <label class="form-check-label small fw-semibold" for="exportIncludeBenefits">Incluir beneficios</label>
+              </div>
+            </div>
+            <span class="small text-cocoa">
+              <i class="bi bi-images text-terracotta me-1"></i>Vista previa lista para imprimir o descargar
+            </span>
+          </div>
+
+          <div id="catalogPrintArea" class="bg-white rounded-4 p-3 p-md-4 border"></div>
+        </div>
+
+        <div class="modal-footer bg-cream-soft border-top d-flex flex-wrap justify-content-between gap-2">
+          <div class="d-flex flex-wrap gap-2">
+            <button type="button" id="exportPdfBtn" class="btn btn-terracotta">
+              <i class="bi bi-filetype-pdf me-2"></i>Guardar PDF / Imprimir (con fotos)
+            </button>
+            <button type="button" id="exportHtmlBtn" class="btn btn-outline-terracotta">
+              <i class="bi bi-filetype-html me-2"></i>Descargar Catálogo (.html)
+            </button>
+            <button type="button" id="exportCsvBtn" class="btn btn-outline-terracotta">
+              <i class="bi bi-file-earmark-spreadsheet me-2"></i>Descargar Excel (.csv)
+            </button>
+          </div>
+          <button type="button" class="btn btn-outline-secondary rounded-pill px-4" data-bs-dismiss="modal">Cerrar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+    crossorigin="anonymous"
+  ></script>
+  <script src="../../shared/js/core.js" defer></script>
+  <script src="../../shared/js/layout.js" defer></script>
+  <script src="productos.js" defer></script>
+</body>
+</html>

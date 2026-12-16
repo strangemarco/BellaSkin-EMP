@@ -1,0 +1,31 @@
+/* ==========================================================================
+   Página Sobre Nosotros
+   ========================================================================== */
+
+.about-img-frame {
+  border-radius: 1.5rem;
+  overflow: hidden;
+  border: 1px solid var(--bella-border);
+  box-shadow: var(--bella-shadow);
+}
+
+.about-img-frame img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+}
+
+.mission-card {
+  background-color: var(--bella-cream-soft);
+  border-left: 4px solid var(--bella-terracotta);
+  border-radius: 0.85rem;
+  padding: 1.25rem;
+}
+
+.vision-card {
+  background-color: var(--bella-cream-soft);
+  border-left: 4px solid var(--bella-gold);
+  border-radius: 0.85rem;
+  padding: 1.25rem;
+}

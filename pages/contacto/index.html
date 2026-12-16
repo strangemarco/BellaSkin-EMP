@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="original">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BellaSkin | Contacto y Puntos de Atención</title>
+  <meta
+    name="description"
+    content="Contáctanos para asesoría sobre la crema BellaSkin 2 en 1, solicitar tu muestra gratis por WhatsApp o conocer nuestra tienda física."
+  />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+    integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+    crossorigin="anonymous"
+  />
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+  />
+
+  <link rel="stylesheet" href="../../shared/css/base.css" />
+  <link rel="stylesheet" href="contacto.css" />
+</head>
+<body data-base-path="../.." data-page="contacto" data-layout="store">
+  <main class="py-5 bg-cream-soft">
+    <div class="container py-2">
+      <div class="text-center mx-auto mb-5 reveal-up" style="max-width: 680px;">
+        <span class="bella-eyebrow mb-2">Hablemos</span>
+        <h1 class="display-6 fw-bold mb-2">Contacto y Puntos de Atención</h1>
+        <p class="text-cocoa mb-0">
+          ¿Quieres asesoría sobre el cuidado para cara y pómulos, pedir tu muestra gratis o hacer un pedido al por mayor? Escríbenos.
+        </p>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-lg-6">
+          <div class="row g-3 mb-4">
+            <div class="col-sm-6">
+              <div class="bella-card p-3 h-100">
+                <i class="bi bi-geo-alt-fill text-terracotta fs-4 mb-2 d-block"></i>
+                <h2 class="h6 fw-bold mb-1">Dirección Física</h2>
+                <p class="small text-cocoa mb-0">Av. Principal #123, Zona Central, Santa Cruz</p>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="bella-card p-3 h-100">
+                <i class="bi bi-telephone-fill text-terracotta fs-4 mb-2 d-block"></i>
+                <h2 class="h6 fw-bold mb-1">Teléfono / WhatsApp</h2>
+                <p class="small text-cocoa mb-0">+591 700 00000</p>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="bella-card p-3 h-100">
+                <i class="bi bi-envelope-fill text-terracotta fs-4 mb-2 d-block"></i>
+                <h2 class="h6 fw-bold mb-1">Correo Electrónico</h2>
+                <p class="small text-cocoa mb-0">hola@bellaskin.com</p>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="bella-card p-3 h-100">
+                <i class="bi bi-clock-fill text-terracotta fs-4 mb-2 d-block"></i>
+                <h2 class="h6 fw-bold mb-1">Horarios</h2>
+                <p class="small text-cocoa mb-0">Lun a Sáb: 09:00 - 19:00</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="map-wrapper">
+            <iframe
+              title="Ubicación de BellaSkin en Google Maps"
+              src="https://www.google.com/maps?q=Santa%20Cruz%20de%20la%20Sierra%2C%20Bolivia&output=embed"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen
+            ></iframe>
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="bella-card p-4 h-100">
+            <h2 class="h4 mb-3">Envíanos un mensaje</h2>
+            <form id="contactForm" novalidate>
+              <div class="mb-3">
+                <label for="contactName" class="form-label small fw-semibold">Tu nombre *</label>
+                <input type="text" class="form-control" id="contactName" placeholder="Ej. Camila Rojas" required />
+              </div>
+              <div class="row g-3 mb-3">
+                <div class="col-sm-6">
+                  <label for="contactEmail" class="form-label small fw-semibold">Tu correo *</label>
+                  <input type="email" class="form-control" id="contactEmail" placeholder="camila@correo.com" required />
+                </div>
+                <div class="col-sm-6">
+                  <label for="contactSubject" class="form-label small fw-semibold">Asunto</label>
+                  <select id="contactSubject" class="form-select">
+                    <option value="Consulta de producto">Consulta sobre crema 2 en 1</option>
+                    <option value="Muestra gratis">Solicitar muestra gratis</option>
+                    <option value="Recargas">Información de recargas</option>
+                    <option value="Distribuidores">Ventas por mayor</option>
+                  </select>
+                </div>
+              </div>
+              <div class="mb-3">
+                <label for="contactMessage" class="form-label small fw-semibold">Mensaje *</label>
+                <textarea
+                  class="form-control"
+                  id="contactMessage"
+                  rows="5"
+                  placeholder="Cuéntanos sobre tu tipo de piel o cualquier duda sobre BellaSkin..."
+                  required
+                ></textarea>
+              </div>
+              <button type="submit" class="btn btn-terracotta w-100">
+                <i class="bi bi-send-fill me-2"></i>Enviar mensaje
+              </button>
+            </form>
+
+            <div id="contactSuccessAlert" class="alert alert-success mt-3 mb-0 d-none" role="alert">
+              <i class="bi bi-check-circle-fill me-2"></i>
+              ¡Gracias por escribirnos! Hemos recibido tu mensaje y nuestro equipo de BellaSkin te responderá muy pronto.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+    crossorigin="anonymous"
+  ></script>
+  <script src="../../shared/js/core.js" defer></script>
+  <script src="../../shared/js/layout.js" defer></script>
+  <script src="contacto.js" defer></script>
+</body>
+</html>
