@@ -65,57 +65,59 @@ function initAppleScrollExperience() {
 
     const stageScale = 0.88 + intro * 0.14 - refill * 0.04;
     if (jarStage) {
-      const mobileScale = window.innerWidth < 992 ? 0.76 : 1;
+      const mobileScale = window.innerWidth < 992 ? 0.82 : 1;
       jarStage.style.transform = `scale(${(stageScale * mobileScale).toFixed(3)})`;
     }
 
     if (jarLid) {
-      const lidY = -open * 132 - refill * 18;
-      const lidRot = -open * 9;
+      const lidY = -open * 100 - refill * 14;
+      const lidRot = -open * 8;
       jarLid.style.transform = `translate3d(0, ${lidY.toFixed(1)}px, 0) rotate(${lidRot.toFixed(2)}deg)`;
       jarLid.style.opacity = (1 - refill * 0.35).toFixed(3);
     }
 
     if (jarGoldRing) {
-      const ringY = -open * 68;
+      const ringY = -open * 50;
       const ringScale = 1 + open * 0.04;
       jarGoldRing.style.transform = `translate3d(0, ${ringY.toFixed(1)}px, 0) scale(${ringScale.toFixed(3)})`;
       jarGoldRing.style.opacity = (1 - refill * 0.45).toFixed(3);
     }
 
     if (jarChamberLeft) {
-      const lx = -split * 46;
-      const ly = -split * 46 - refill * 52;
+      const lx = -split * 42;
+      const ly = -split * 36 - refill * 48;
       jarChamberLeft.style.transform = `translate3d(${lx.toFixed(1)}px, ${ly.toFixed(1)}px, 0) rotate(${(-split * 6).toFixed(2)}deg)`;
     }
 
     if (jarChamberRight) {
-      const rx = split * 46;
-      const ry = -split * 46 - refill * 52;
+      const rx = split * 42;
+      const ry = -split * 36 - refill * 48;
       jarChamberRight.style.transform = `translate3d(${rx.toFixed(1)}px, ${ry.toFixed(1)}px, 0) rotate(${(split * 6).toFixed(2)}deg)`;
     }
 
-    if (jarRefillPod) jarRefillPod.style.transform = `translate3d(0, ${(-refill * 64).toFixed(1)}px, 0)`;
-    if (jarBaseOuter) jarBaseOuter.style.transform = `translate3d(0, ${(refill * 34).toFixed(1)}px, 0)`;
+    if (jarRefillPod) jarRefillPod.style.transform = `translate3d(0, ${(-refill * 58).toFixed(1)}px, 0)`;
+    if (jarBaseOuter) jarBaseOuter.style.transform = `translate3d(0, ${(refill * 30).toFixed(1)}px, 0)`;
     if (spotlight) spotlight.style.opacity = (0.55 + open * 0.45).toFixed(2);
 
-    const orbVis = clamp(split * 1.15, 0, 1);
+    const orbVis = clamp(split * 1.25 * (1 - refill * 2.2), 0, 1);
+    const orbY = ((1 - orbVis) * 14).toFixed(1);
+    const orbScale = (0.85 + orbVis * 0.15).toFixed(3);
     if (orbCollagen) {
       orbCollagen.style.opacity = orbVis.toFixed(3);
-      orbCollagen.style.transform = `translate3d(${(-50 - orbVis * 118).toFixed(1)}%, ${(-50 - orbVis * 135).toFixed(1)}%, 0) scale(${(0.55 + orbVis * 0.45).toFixed(3)})`;
+      orbCollagen.style.transform = `translate3d(0, ${orbY}px, 0) scale(${orbScale})`;
     }
     if (orbCoconut) {
       orbCoconut.style.opacity = orbVis.toFixed(3);
-      orbCoconut.style.transform = `translate3d(-50%, ${(-50 - orbVis * 185).toFixed(1)}%, 0) scale(${(0.55 + orbVis * 0.45).toFixed(3)})`;
+      orbCoconut.style.transform = `translate3d(0, ${(Number(orbY) - orbVis * 6).toFixed(1)}px, 0) scale(${orbScale})`;
     }
     if (orbVitD) {
       orbVitD.style.opacity = orbVis.toFixed(3);
-      orbVitD.style.transform = `translate3d(${(-50 + orbVis * 118).toFixed(1)}%, ${(-50 - orbVis * 135).toFixed(1)}%, 0) scale(${(0.55 + orbVis * 0.45).toFixed(3)})`;
+      orbVitD.style.transform = `translate3d(0, ${orbY}px, 0) scale(${orbScale})`;
     }
 
     calloutLeft?.classList.toggle('is-visible', split > 0.35);
     calloutRight?.classList.toggle('is-visible', split > 0.35);
-    calloutRefill?.classList.toggle('is-visible', refill > 0.4);
+    calloutRefill?.classList.toggle('is-visible', refill > 0.46);
 
     if (progressFill) progressFill.style.width = `${(p * 100).toFixed(1)}%`;
     if (scrollHint) scrollHint.style.opacity = p > 0.12 ? '0' : '1';

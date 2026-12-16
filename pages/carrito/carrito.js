@@ -290,8 +290,8 @@ function renderCart() {
         />
         <img src="${resolveAsset(item.image)}" alt="${escapeHtml(item.name)}" class="cart-item-thumb" />
         <div class="flex-grow-1 min-w-0">
-          <div class="d-flex justify-content-between align-items-start gap-2">
-            <div class="fw-bold small text-truncate">${escapeHtml(item.name)}</div>
+          <div class="d-flex justify-content-between align-items-start gap-2 min-w-0">
+            <div class="fw-bold small ali-cart-item-title">${escapeHtml(item.name)}</div>
             <button
               type="button"
               class="btn btn-sm text-danger border-0 p-0 flex-shrink-0"

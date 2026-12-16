@@ -51,6 +51,11 @@ main {
   flex: 1 0 auto;
 }
 
+/* Bootstrap 5 no incluye min-w-0; indispensable para evitar desbordes en flex */
+.min-w-0 {
+  min-width: 0 !important;
+}
+
 /* Barra superior de progreso al hacer scroll */
 .scroll-progress-bar {
   position: fixed;
